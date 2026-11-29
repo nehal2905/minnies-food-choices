@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Minnie&#39;s 290 must-eat Hyderabad dishes. Tick what you eat and earn a medal every 3 new places."><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#cdb6ff"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Minnie's Food Choices</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Minnie&#39;s 290 must-eat Hyderabad dishes. Tick what you eat, earn medals, and go on Food Dates as a couple."><meta property="og:title" content="Minnie&#39;s Food Choices"><meta property="og:description" content="Swipe Minnie&#39;s list together, match on dishes, and let fate pick your next date spot."><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#cdb6ff"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Minnie's Food Choices</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap">
 <style>
@@ -101,6 +101,97 @@ h1,h2,h3{text-wrap:balance}
 .intro-skip{font:500 13px/1 var(--f-text);color:#bfa9dd}
 .cel-quote{display:flex;align-items:center;gap:10px;margin:0 0 16px;padding:10px 12px;text-align:left;background:var(--saffron-soft);color:var(--ink);font:600 14px/1.35 var(--f-text);--c:3px}
 .cel-quote img{width:48px;height:52px;flex:none;image-rendering:pixelated}
+
+/* ---------- Food Dates (couple mode) ---------- */
+.dates{position:relative;overflow:hidden;padding:16px 18px 18px;display:grid;gap:12px;color:#fff;
+  background:linear-gradient(160deg,#2d2340 0%,#5b2d7a 55%,#ff5ca8 130%);box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
+.dates::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffd0ec 1px,transparent 1.5px);background-size:22px 22px;opacity:.18;pointer-events:none}
+.dates > *{position:relative}
+.dates-top{display:flex;align-items:center;gap:12px}
+.dates-art{display:flex;align-items:flex-end;flex:none}
+.dates-art img{image-rendering:pixelated;display:block}
+.dates-art .k{width:44px;height:48px;filter:drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff)}
+.dates-art .k.r{transform:scaleX(-1)}
+.dates-art .h{width:27px;height:24px;margin:0 -2px 30px;animation:beat 1.2s steps(2) infinite}
+@keyframes beat{50%{transform:scale(1.18)}}
+.dates-kicker{font:700 11px/1.2 var(--f-text);letter-spacing:.1em;text-transform:uppercase;color:#ffb8dc}
+.dates-title{margin-top:3px;font:700 26px/1 var(--f-pixel)}
+.dates-text{font:500 15px/1.4 var(--f-text);color:#efe2ff}
+.dates-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.dates-stats div{--c:3px;padding:8px 6px;text-align:center;background:rgba(255,255,255,.1)}
+.dates-stats b{display:block;font:700 22px/1 var(--f-pixel)}
+.dates-stats span{display:block;margin-top:4px;font:600 11px/1.2 var(--f-text);letter-spacing:.04em;text-transform:uppercase;color:#e2cff7}
+.dates .btn{background:#ff8fc8;color:#1a1222}
+.cp{display:grid;gap:14px}
+.cp-tabs{--c:3px;display:grid;grid-template-columns:repeat(4,1fr);padding:3px;background:var(--surface-3)}
+.cp-tabs button{--c:3px;min-height:42px;font:650 14px/1.1 var(--f-text);color:var(--ink-2);text-align:center}
+.cp-tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:inset 0 -3px 0 var(--lip)}
+.cp-tabs .badge-n{--c:2px;display:inline-block;min-width:18px;margin-left:5px;padding:3px 5px;vertical-align:1px;background:var(--saffron);color:#1a1222;font:700 11px/1 var(--f-text)}
+.cp-lede{text-align:center;color:var(--ink-2);font:500 15px/1.4 var(--f-text)}
+.cp-lede b{color:var(--ink)}
+.stage{position:relative;height:420px;max-width:340px;width:100%;margin:0 auto}
+.dcard{--c:6px;position:absolute;inset:0;display:grid;justify-items:center;align-content:center;gap:10px;padding:22px 18px;text-align:center;background:var(--surface);box-shadow:inset 0 -5px 0 var(--lip),inset 0 0 0 2px var(--line);touch-action:pan-y;user-select:none;cursor:grab;transition:transform .3s var(--out)}
+.dcard.under{transform:scale(.94) translateY(14px);filter:brightness(.97);pointer-events:none}
+.dcard .sp{width:128px;height:128px}
+.dcard-name{font:700 24px/1.15 var(--f-pixel);color:var(--ink)}
+.dcard-place{font:600 15px/1.3 var(--f-text);color:var(--saffron-ink)}
+.dcard-cat{font:500 13px/1.3 var(--f-text);color:var(--ink-2)}
+.dcard-tag{--c:2px;padding:4px 8px;background:var(--mint-soft);color:var(--mint-ink);font:700 11px/1 var(--f-text);letter-spacing:.06em;text-transform:uppercase}
+.dcard-their{--c:2px;padding:5px 9px;background:var(--saffron-soft);color:var(--saffron-ink);font:700 12px/1.2 var(--f-text)}
+.stamp{--c:3px;position:absolute;top:22px;padding:8px 12px;font:700 22px/1 var(--f-pixel);letter-spacing:.06em;text-transform:uppercase;pointer-events:none;opacity:0}
+.stamp.yes{left:16px;color:#ff5ca8;box-shadow:inset 0 0 0 3px #ff5ca8;transform:rotate(-12deg);opacity:var(--yes,0)}
+.stamp.no{right:16px;color:#8b5cf6;box-shadow:inset 0 0 0 3px #8b5cf6;transform:rotate(12deg);opacity:var(--no,0)}
+.swipe-btns{display:flex;justify-content:center;align-items:center;gap:18px}
+.swipe-btns button{--c:5px;display:grid;place-items:center;width:68px;height:68px;font:700 13px/1 var(--f-text)}
+.swipe-btns .no{background:var(--surface);color:#8b5cf6;box-shadow:inset 0 0 0 3px #8b5cf6,inset 0 -5px 0 var(--lip)}
+.swipe-btns .yes{width:84px;height:84px;background:#ff5ca8;color:#fff;box-shadow:inset 0 -5px 0 rgba(0,0,0,.2)}
+.swipe-btns .undo{width:52px;height:52px;background:var(--surface-2);color:var(--ink-2)}
+.swipe-btns img{width:36px;height:32px;image-rendering:pixelated}
+.swipe-btns .yes img{filter:brightness(0) invert(1) drop-shadow(0 2px 0 rgba(26,18,34,.35))}
+.swipe-btns button:active{transform:translateY(2px)}
+.swipe-count{text-align:center;font:500 13px/1 var(--f-text);color:var(--ink-3)}
+.match-pop{position:absolute;inset:-10px;z-index:5;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;background:rgba(26,18,34,.88);color:#fff;animation:pop-in .45s var(--spring)}
+.match-pop h3{font:700 40px/1 var(--f-pixel);color:#ff8fc8;text-shadow:3px 3px 0 #1a1222}
+.match-pop p{font:600 15px/1.35 var(--f-text);max-width:26ch}
+.match-pop .pair{display:flex;align-items:center;gap:4px}
+.match-pop .pair .k{width:64px;height:70px;image-rendering:pixelated}
+.match-pop .pair .k.r{transform:scaleX(-1)}
+.match-pop .pair .h{width:45px;height:40px;image-rendering:pixelated;animation:beat .6s steps(2) infinite}
+@keyframes pop-in{0%{transform:scale(.7);opacity:0}100%{transform:none;opacity:1}}
+.compat{--c:5px;display:grid;justify-items:center;gap:8px;padding:18px;background:linear-gradient(160deg,#2d2340,#5b2d7a);color:#fff;text-align:center}
+.compat b{font:700 46px/1 var(--f-pixel);color:#ff8fc8}
+.compat span{font:600 13px/1.3 var(--f-text);color:#e2cff7}
+.hearts{display:flex;gap:3px}
+.hearts img{width:22px;height:20px;image-rendering:pixelated}
+.hearts img.off{filter:grayscale(1) brightness(1.6);opacity:.35}
+.mlist{display:grid;gap:8px}
+.mplace{--c:4px;padding:12px 12px 10px;background:var(--surface)}
+.mplace-head{display:flex;align-items:center;gap:10px}
+.mplace-head h4{flex:1;margin:0;font:700 18px/1.15 var(--f-pixel)}
+.mplace ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.mplace li{display:flex;align-items:center;gap:10px;font:600 15px/1.3 var(--f-text)}
+.mplace li .sp{width:32px;height:32px}
+.mplace li.ate{color:var(--mint-ink)}
+.pairbox{--c:5px;display:grid;gap:10px;padding:16px;background:var(--surface)}
+.pairbox h3{margin:0;font:700 20px/1.2 var(--f-pixel)}
+.pairbox p{color:var(--ink-2);font:500 14px/1.45 var(--f-text)}
+.pairbox label{font:650 13px/1 var(--f-text);color:var(--ink-2)}
+.field{--c:3px;width:100%;min-height:48px;padding:0 12px;border:0;background:var(--surface-2);color:var(--ink);font:500 17px/1 var(--f-text);box-shadow:inset 0 0 0 2px var(--box-edge)}
+.field:focus{outline:none;box-shadow:inset 0 0 0 2px var(--focus)}
+textarea.field{min-height:72px;padding:10px 12px;font:500 14px/1.4 var(--f-text);resize:vertical}
+.linkbox{--c:3px;padding:10px 12px;background:var(--surface-2);font:500 13px/1.4 var(--f-text);color:var(--ink-2);word-break:break-all;user-select:all}
+.row-btns{display:flex;flex-wrap:wrap;gap:8px}
+.row-btns .btn{flex:1 1 150px}
+.invite{--c:5px;display:flex;align-items:center;gap:12px;padding:14px;background:linear-gradient(160deg,#ff5ca8,#8b5cf6);color:#fff;font:600 15px/1.4 var(--f-text)}
+.invite img{width:56px;height:61px;flex:none;image-rendering:pixelated}
+.couple-names{display:flex;align-items:center;justify-content:center;gap:10px;font:700 22px/1.1 var(--f-pixel)}
+.couple-names img{width:30px;height:27px;image-rendering:pixelated}
+.small-note{text-align:center;font:500 13px/1.4 var(--f-text);color:var(--ink-3)}
+.danger{color:var(--tomato);font:650 14px/1 var(--f-text);min-height:44px}
+.spin-stage{--c:6px;display:grid;justify-items:center;gap:8px;padding:22px 16px;text-align:center;background:var(--surface)}
+.spin-stage .sp{width:112px;height:112px}
+.spin-name{min-height:1.15em;font:700 30px/1.15 var(--f-pixel)}
+.spin-meta{color:var(--ink-2);font:500 14px/1.4 var(--f-text)}
 .hero-cap{--c:3px;display:inline-block;margin-top:16px;padding:8px 11px;background:#1a1222;color:#fff;font:600 14px/1 var(--f-text);box-shadow:inset 0 -3px 0 #ff5ca8}
 @media (max-width:600px){.hero-cap{font-size:13px;margin-top:12px}}
 .sound-btn{--c:3px;position:absolute;top:12px;right:max(12px,env(safe-area-inset-right,0px));z-index:2;display:grid;place-items:center;width:44px;height:44px;background:var(--material);color:var(--ink);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
@@ -435,6 +526,16 @@ dialog{border:0;padding:0;color:var(--ink);background:transparent;max-width:100%
         <div class="track-legend" aria-hidden="true"><span>Steel</span><span>One block per medal</span><span>Pearl</span></div>
       </div>
       <p class="save" id="save" data-s="local"><span class="dot" aria-hidden="true"></span><span id="save-text">Saved on this device</span></p>
+    </section>
+
+    <section class="dates px" aria-labelledby="dates-h">
+      <div class="dates-top">
+        <div class="dates-art" id="dates-art" aria-hidden="true"></div>
+        <div style="min-width:0"><p class="dates-kicker">Couple mode · two phones</p><h2 class="dates-title" id="dates-h">Food Dates</h2></div>
+      </div>
+      <p class="dates-text" id="dates-text">Swipe Minnie’s list with your date, match on dishes, and let fate pick your next date spot.</p>
+      <div class="dates-stats" id="dates-stats" hidden></div>
+      <button class="btn px dates-btn" id="dates-open" type="button">Start a food date</button>
     </section>
 
     <section class="medals-card px" aria-labelledby="medals-h">
@@ -1975,6 +2076,284 @@ function runIntro(done) {
   later(finish, 1750 + INTRO_LINES.length * 2300 + 600);
 }
 
+/* ---------- Food Dates: couple mode across two phones ---------- */
+const COUPLE_KEY = "hfq-couple-v1";
+const SITE = location.hostname.endsWith("vercel.app") ? location.origin + location.pathname : "https://minnies-food-choices.vercel.app/";
+dishes.forEach((d, i) => (d.idx = i));
+const HEART = gridURL(outline(new Pen(9, 8).rows([".rr...rr.", "rwrr.rrrr", "rrrrrrrrr", "rrrrrrrrr", ".rrrrrrr.", "..rrrrr..", "...rrr...", "....r...."]).g.map((row) => row.map((v) => (v === "r" ? "#ff5ca8" : v === "w" ? "#ffd0e8" : v)))));
+const cleanName = (s) => String(s || "").replace(/[^\p{L}\p{N} '’-]/gu, "").replace(/\s+/g, " ").trim().slice(0, 20);
+function loadCouple() {
+  const c = store.get(COUPLE_KEY) || {};
+  const map = (m) => { const o = {}; if (m && typeof m === "object") for (const k in m) if (+k >= 0 && +k < dishes.length && (m[k] === 0 || m[k] === 1)) o[k] = m[k]; return o; };
+  return { id: /^[a-z0-9]{6,12}$/.test(c.id || "") ? c.id : "", me: cleanName(c.me), them: cleanName(c.them), mine: map(c.mine), theirs: c.theirs ? map(c.theirs) : null, theirAt: +c.theirAt || 0, seen: Array.isArray(c.seen) ? c.seen.filter((n) => Number.isInteger(n)) : [], spin: c.spin && typeof c.spin === "object" ? c.spin : {} };
+}
+let couple = loadCouple(), cpTab = "swipe", cpPending = null, lastSwipe = null;
+const saveCouple = () => store.set(COUPLE_KEY, couple);
+function b64u(bytes) { let s = ""; bytes.forEach((b) => (s += String.fromCharCode(b))); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+function unb64u(str) { const s = atob(str.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((str.length + 3) % 4)); return Uint8Array.from(s, (c) => c.charCodeAt(0)); }
+function bitsOf(map, want) { const b = new Uint8Array(Math.ceil(dishes.length / 8)); for (const k in map) if (want === undefined || map[k] === want) b[k >> 3] |= 1 << (k & 7); return b64u(b); }
+const myCode = () => ["d1", dishes.length, couple.id, encodeURIComponent(couple.me || "Me"), bitsOf(couple.mine), bitsOf(couple.mine, 1)].join(".");
+const myLink = () => SITE + "#date=" + myCode();
+function parseCode(raw) {
+  try {
+    const m = String(raw || "").match(/d1\.\d+\.[a-z0-9]+\.[^.\s#&]*\.[A-Za-z0-9_-]*\.[A-Za-z0-9_-]*/);
+    if (!m) return null;
+    const p = m[0].split(".");
+    if (+p[1] !== dishes.length || !/^[a-z0-9]{6,12}$/.test(p[2])) return null;
+    const sw = unb64u(p[4]), lk = unb64u(p[5]), map = {};
+    for (let i = 0; i < dishes.length; i++) if (sw[i >> 3] & (1 << (i & 7))) map[i] = lk[i >> 3] & (1 << (i & 7)) ? 1 : 0;
+    return { id: p[2], name: cleanName(decodeURIComponent(p[3])) || "Your date", map };
+  } catch { return null; }
+}
+function seedOf(str) { let h = 2166136261; for (const ch of str) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+function deckOrder() {
+  const rnd = mulberry32(seedOf(couple.id || "minnie")), a = dishes.map((d) => d.idx);
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function matches() { if (!couple.theirs) return []; return dishes.filter((d) => couple.mine[d.idx] === 1 && couple.theirs[d.idx] === 1).map((d) => d.idx); }
+function compat() {
+  if (!couple.theirs) return null;
+  let both = 0, agree = 0;
+  for (const k in couple.mine) if (k in couple.theirs) { both++; if (couple.mine[k] === couple.theirs[k]) agree++; }
+  return both >= 5 ? { pct: Math.round((agree / both) * 100), both } : { pct: null, both };
+}
+const themName = () => couple.them || "your date";
+const kuroImgTag = (cls) => `<img class="k ${cls}" src="${KURO.frames.happy}" alt="" width="44" height="48">`;
+const heartTag = () => `<img class="h" src="${HEART}" alt="" width="27" height="24">`;
+
+function renderDatesCard() {
+  $("#dates-art").innerHTML = kuroImgTag("") + heartTag() + kuroImgTag("r");
+  const st = $("#dates-stats"), m = matches(), c = compat();
+  if (couple.id && couple.them) {
+    $("#dates-text").textContent = `${couple.me || "You"} and ${couple.them}. Keep swiping, then swap links to see new matches.`;
+    st.hidden = false;
+    st.innerHTML = `<div><b>${m.length}</b><span>Matches</span></div><div><b>${c && c.pct !== null ? c.pct + "%" : "–"}</b><span>In sync</span></div><div><b>${Object.keys(couple.mine).length}</b><span>Swiped</span></div>`;
+    $("#dates-open").textContent = "Open Food Dates";
+  } else if (couple.id) {
+    $("#dates-text").textContent = "Your couple link is ready. Send it to your date so they can pair up and swipe too.";
+    st.hidden = true; $("#dates-open").textContent = "Continue";
+  } else {
+    $("#dates-text").textContent = "Swipe Minnie’s list with your date, match on dishes, and let fate pick your next date spot.";
+    st.hidden = true; $("#dates-open").textContent = "Start a food date";
+  }
+}
+function openCouple(tab) {
+  cpTab = tab || (couple.id ? (couple.them ? "swipe" : "us") : "us");
+  sheetMode = "couple";
+  openSheet("Food Dates", `<div class="cp"><div class="cp-tabs" role="tablist" id="cp-tabs"></div><div id="cp-body" class="cp"></div></div>`, false);
+  renderCp();
+}
+function renderCp() {
+  const m = matches().length;
+  $("#cp-tabs").innerHTML = [["swipe", "Swipe"], ["matches", "Matches"], ["spin", "Date night"], ["us", "Us"]].map(([k, l]) =>
+    `<button class="px" type="button" role="tab" data-cp-tab="${k}" aria-selected="${cpTab === k}">${l}${k === "matches" && m ? `<span class="badge-n px">${m}</span>` : ""}</button>`).join("");
+  const body = $("#cp-body");
+  if (cpTab === "us") body.innerHTML = usHTML();
+  else if (cpTab === "swipe") { body.innerHTML = swipeHTML(); bindDeck(); }
+  else if (cpTab === "matches") body.innerHTML = matchesHTML();
+  else body.innerHTML = spinHTML();
+}
+function usHTML() {
+  if (cpPending) {
+    return `<div class="invite px"><img src="${KURO.frames.happy}" alt="" width="56" height="61"><span><b>${esc(cpPending.name)}</b> invited you on Food Dates! Add your name to pair up, then swipe on Minnie’s dishes.</span></div>
+      <div class="pairbox px"><label for="cp-name">Your name</label><input class="field px" id="cp-name" maxlength="20" autocomplete="given-name" placeholder="Your name" value="${esc(couple.me)}"><button class="btn px" type="button" data-cp="accept">Pair with ${esc(cpPending.name)}</button></div>`;
+  }
+  if (!couple.id) {
+    return `<p class="cp-lede">Two phones, one list. You each swipe on Minnie’s dishes, swap a link, and every dish you <b>both</b> want becomes a match.</p>
+      <div class="pairbox px"><h3>Make us a couple</h3><label for="cp-name">Your name</label><input class="field px" id="cp-name" maxlength="20" autocomplete="given-name" placeholder="Your name" value="${esc(couple.me)}"><button class="btn px" type="button" data-cp="create">Create our couple link</button></div>
+      <div class="pairbox px"><h3>Got a link from your date?</h3><label for="cp-paste">Paste it here</label><textarea class="field px" id="cp-paste" placeholder="https://minnies-food-choices.vercel.app/#date=…"></textarea><button class="btn ghost px" type="button" data-cp="paste">Pair up</button></div>`;
+  }
+  const c = compat(), m = matches().length;
+  const head = couple.them
+    ? `<div class="couple-names"><span>${esc(couple.me || "You")}</span><img src="${HEART}" alt="and" width="30" height="27"><span>${esc(couple.them)}</span></div>
+       <p class="small-note">${m} ${m === 1 ? "match" : "matches"}${c && c.pct !== null ? ` · ${c.pct}% food compatible` : ""} · last picks from ${esc(couple.them)} ${when(couple.theirAt)}</p>`
+    : `<p class="cp-lede">Your couple link is ready. Send it to your date. When they open it on their phone and add their name, you are paired.</p>`;
+  return `${head}
+    <div class="pairbox px"><h3>${couple.them ? "Send your latest picks" : "Send this to your date"}</h3><p>${couple.them ? `Swiped more? Send ${esc(couple.them)} a fresh link so their phone sees your new picks.` : "It carries your name and your swipes. Nothing is stored online."}</p>
+      <div class="linkbox px" id="cp-link">${esc(myLink())}</div>
+      <div class="row-btns"><button class="btn px" type="button" data-cp="share">Send to ${esc(themName())}</button><button class="btn ghost px" type="button" data-cp="copy">Copy link</button></div></div>
+    <div class="pairbox px"><h3>${couple.them ? `Got a new link from ${esc(couple.them)}?` : "Got a link from your date?"}</h3><label for="cp-paste">Paste it here</label><textarea class="field px" id="cp-paste" placeholder="https://minnies-food-choices.vercel.app/#date=…"></textarea><button class="btn ghost px" type="button" data-cp="paste">${couple.them ? "Update matches" : "Pair up"}</button></div>
+    <div id="cp-unpair-wrap" style="text-align:center"><button class="danger" type="button" data-cp="unpair-ask">Unpair and clear our swipes</button></div>`;
+}
+function nextCard(skip = 0) { const order = deckOrder(); let n = 0; for (const i of order) if (!(i in couple.mine)) { if (n === skip) return i; n++; } return null; }
+function cardHTML(i, under) {
+  const d = dishes[i], theirs = couple.theirs && couple.theirs[i] === 1;
+  return `<div class="dcard px${under ? " under" : ""}" ${under ? 'aria-hidden="true"' : `id="dcard" data-i="${i}"`}><span class="stamp yes px">Date it</span><span class="stamp no px">Skip</span>
+    <img class="sp" src="${SPR[d.cat]}" alt="" width="128" height="128"><p class="dcard-name">${esc(d.name)}</p><p class="dcard-place">at ${esc(d.place.name)}</p><p class="dcard-cat">${esc(CATS[d.cat][0])}</p>
+    ${theirs && !under ? `<span class="dcard-their px">${esc(couple.them)} wants this one</span>` : `<span class="dcard-tag px">Minnie-approved</span>`}</div>`;
+}
+function swipeHTML() {
+  const i = nextCard(), total = Object.keys(couple.mine).length;
+  if (i === null) return `<div class="spin-stage px"><img class="sp" src="${SPR.plateFull}" alt="" width="112" height="112"><p class="spin-name">All swiped!</p><p class="spin-meta">You went through all ${dishes.length} dishes. Send ${esc(themName())} your picks from the Us tab.</p></div>`;
+  const j = nextCard(1);
+  return `<p class="cp-lede">Swipe right on dishes you’d eat with <b>${esc(themName())}</b>.</p>
+    <div class="stage" id="stage">${j !== null ? cardHTML(j, true) : ""}${cardHTML(i, false)}</div>
+    <div class="swipe-btns"><button class="undo px" type="button" data-cp="undo" aria-label="Undo last swipe"${lastSwipe === null ? " disabled" : ""}>${glyphSVG("back", 18)}</button><button class="no px" type="button" data-cp="no" aria-label="Skip this dish">${glyphSVG("close", 22)}</button><button class="yes px" type="button" data-cp="yes" aria-label="Date it"><img src="${HEART}" alt="" width="36" height="32"></button></div>
+    <p class="swipe-count">${total} of ${dishes.length} swiped${couple.them ? "" : " · pair up in the Us tab to see matches"}</p>`;
+}
+function bindDeck() {
+  const card = $("#dcard"); if (!card) return;
+  let x0 = null, dx = 0;
+  card.addEventListener("pointerdown", (e) => { x0 = e.clientX; dx = 0; card.setPointerCapture(e.pointerId); card.style.transition = "none"; });
+  card.addEventListener("pointermove", (e) => {
+    if (x0 === null) return; dx = e.clientX - x0;
+    card.style.transform = `translateX(${dx}px) rotate(${dx / 16}deg)`;
+    card.style.setProperty("--yes", Math.max(0, Math.min(1, dx / 100))); card.style.setProperty("--no", Math.max(0, Math.min(1, -dx / 100)));
+  });
+  const end = () => {
+    if (x0 === null) return; x0 = null; card.style.transition = "";
+    if (Math.abs(dx) > 100) fling(dx > 0 ? 1 : 0);
+    else { card.style.transform = ""; card.style.setProperty("--yes", 0); card.style.setProperty("--no", 0); }
+  };
+  card.addEventListener("pointerup", end); card.addEventListener("pointercancel", end);
+}
+function fling(v) {
+  const card = $("#dcard"); if (!card) return;
+  const i = +card.dataset.i;
+  if (card.dataset.done) return;
+  card.dataset.done = "1";
+  couple.mine[i] = v; lastSwipe = i; saveCouple();
+  card.style.setProperty(v ? "--yes" : "--no", 1);
+  card.style.transform = `translateX(${v ? 130 : -130}%) rotate(${v ? 22 : -22}deg)`;
+  card.style.opacity = "0";
+  SFX.tick(); haptic(8);
+  setTimeout(() => swipe(i, v), reduceMotion.matches ? 0 : 230);
+}
+function swipe(i, v) {
+  const matched = v === 1 && couple.theirs && couple.theirs[i] === 1;
+  if (sheetMode === "couple") renderCp();
+  renderDatesCard();
+  if (matched) { couple.seen = [...new Set([...couple.seen, i])]; saveCouple(); matchPop([i]); }
+}
+function matchPop(list) {
+  const stage = $("#stage") || $("#cp-body"); if (!stage || !list.length) return;
+  const d = dishes[list[0]];
+  const pop = document.createElement("div"); pop.className = "match-pop";
+  pop.innerHTML = `<div class="pair"><img class="k" src="${KURO.frames.happy}" alt="" width="64" height="70"><img class="h" src="${HEART}" alt="" width="45" height="40"><img class="k r" src="${KURO.frames.happy}" alt="" width="64" height="70"></div>
+    <h3>It’s a match!</h3><p>${list.length > 1 ? `You and ${esc(themName())} both want ${list.length} dishes, starting with ${esc(d.name)}.` : `You and ${esc(themName())} both want ${esc(d.name)} at ${esc(d.place.name)}.`}</p>`;
+  stage.style.position = "relative"; stage.appendChild(pop);
+  SFX.medal(); haptic([20, 40, 20]); announce("It's a match: " + d.name);
+  kuroReact(pickLine(["A match! Minnie, this is basically a date.", "Ooh, you two have the same taste. Cute. Hmph.", "Match! Book the table already."]));
+  setTimeout(() => pop.remove(), 2600);
+  pop.addEventListener("click", () => pop.remove());
+}
+function heartsRow(pct) { const n = Math.round((pct || 0) / 20); return `<div class="hearts" aria-hidden="true">${Array.from({ length: 5 }, (_, k) => `<img class="${k < n ? "" : "off"}" src="${HEART}" alt="" width="22" height="20">`).join("")}</div>`; }
+function matchesHTML() {
+  if (!couple.theirs) return `<div class="spin-stage px"><img class="sp" src="${SPR.dessert}" alt="" width="112" height="112"><p class="spin-name">No matches yet</p><p class="spin-meta">Swipe on some dishes, then pair with your date in the Us tab. Matches show up once you have each other’s picks.</p><button class="btn px" type="button" data-cp-tab="us">Pair up</button></div>`;
+  const c = compat(), list = matches();
+  const verdict = c.pct === null ? "Swipe on a few more dishes together to get your score" : c.pct >= 85 ? "Soulmates. Same order, every time." : c.pct >= 65 ? "Very food compatible. Share everything." : c.pct >= 45 ? "Some compromise needed. Order two and share." : "Opposites attract. More food for each of you.";
+  const byPlace = new Map(); list.forEach((i) => { const d = dishes[i]; if (!byPlace.has(d.place)) byPlace.set(d.place, []); byPlace.get(d.place).push(d); });
+  return `<div class="compat px"><b>${c.pct === null ? "–" : c.pct + "%"}</b>${heartsRow(c.pct)}<span>Food compatibility · ${esc(couple.me || "You")} and ${esc(couple.them)} agreed on ${c.both ? Math.round(((c.pct || 0) * c.both) / 100) : 0} of ${c.both} dishes you both swiped</span><span>${verdict}</span></div>
+    ${list.length ? `<p class="cp-lede"><b>${list.length}</b> ${list.length === 1 ? "dish" : "dishes"} you both want, at ${byPlace.size} ${byPlace.size === 1 ? "place" : "places"}.</p>
+    <div class="mlist">${[...byPlace].map(([p, ds]) => `<div class="mplace px"><div class="mplace-head"><img class="sp s32" src="${SPR[p.main]}" alt="" width="32" height="32"><h4>${esc(p.name)}</h4><a class="maps px" href="${mapsURL(p)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(p.name)} on Google Maps">${glyphSVG("pin", 20)}</a></div><ul>${ds.map((d) => `<li class="${save.ticks[d.key] ? "ate" : ""}"><img class="sp" src="${save.ticks[d.key] ? SPRB[d.cat] : SPR[d.cat]}" alt="" width="32" height="32">${esc(d.name)}${save.ticks[d.key] ? " · eaten" : ""}</li>`).join("")}</ul></div>`).join("")}</div>`
+    : `<p class="cp-lede">No dishes in common yet. Keep swiping, then swap fresh links.</p>`}`;
+}
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+function datePick(n) {
+  const rnd = mulberry32(seedOf(`${couple.id}|${today()}|${n}`));
+  const pool = [...places].sort((a, b) => (a.id < b.id ? -1 : 1));
+  return pool[Math.floor(rnd() * pool.length)];
+}
+function spinHTML() {
+  if (!couple.id) return `<div class="spin-stage px"><img class="sp" src="${SPR.buffet}" alt="" width="112" height="112"><p class="spin-name">Date night</p><p class="spin-meta">Pair up first. Then you both tap Spin at the same time, and both phones land on the same place.</p><button class="btn px" type="button" data-cp-tab="us">Pair up</button></div>`;
+  const n = couple.spin[today()];
+  return `<p class="cp-lede">Spin at the same time on both phones. Fate gives you <b>the same place</b>, even without internet.</p>
+    <div class="spin-stage px" id="spin-stage"><img class="sp" id="spin-img" src="${n === undefined ? SPR.buffet : SPR[datePick(n).main]}" alt="" width="112" height="112"><p class="spin-name" id="spin-name">${n === undefined ? "Ready?" : esc(datePick(n).name)}</p><div id="spin-out">${n === undefined ? `<p class="spin-meta">Count to three together, then spin.</p>` : spinResult(datePick(n))}</div></div>
+    <div class="row-btns"><button class="btn px" type="button" data-cp="spin">${n === undefined ? "Spin our date" : "Spin again"}</button></div>
+    ${n !== undefined ? `<p class="small-note">Spin number ${n + 1} today. If your phones disagree, one of you spun more times. Spin until the numbers match.</p>` : ""}`;
+}
+function spinResult(p) {
+  const both = matches().map((i) => dishes[i]).filter((d) => d.place === p);
+  const show = both.length ? both : p.dishes.filter((d) => !save.ticks[d.key]).slice(0, 4);
+  return `<p class="spin-meta">${both.length ? `You both want: ${both.map((d) => esc(d.name)).join(", ")}` : `Minnie says order: ${(show.length ? show : p.dishes).map((d) => esc(d.name)).join(", ")}`}</p>
+    <div class="row-btns" style="justify-content:center;margin-top:8px"><a class="btn px" href="${mapsURL(p)}" target="_blank" rel="noopener noreferrer">${glyphSVG("pin", 18)}Open in Maps</a></div>`;
+}
+function doSpin() {
+  const k = today(), n = couple.spin[k] === undefined ? 0 : couple.spin[k] + 1;
+  couple.spin = { [k]: n }; saveCouple();
+  const final = datePick(n), img = $("#spin-img"), name = $("#spin-name"), out = $("#spin-out");
+  const seq = reduceMotion.matches ? [] : [60, 65, 75, 90, 110, 135, 165, 205, 250, 300];
+  out.innerHTML = ""; let s = 0;
+  const step = () => {
+    if (!img.isConnected) return;
+    if (s < seq.length) { const p = places[Math.floor(Math.random() * places.length)]; img.src = SPR[p.main]; name.textContent = p.name; SFX.tick(); setTimeout(step, seq[s++]); }
+    else { renderCp(); SFX.pick(); haptic(15); kuroReact(`Date night at ${final.name}! Minnie approves.`); }
+  };
+  step();
+}
+function copyText(text, btn) {
+  const done = () => { if (btn) { const t = btn.textContent; btn.textContent = "Copied"; setTimeout(() => (btn.textContent = t), 1600); } };
+  try { navigator.clipboard.writeText(text).then(done, () => selectLink()); } catch { selectLink(); }
+}
+function selectLink() { const el = $("#cp-link"); if (!el) return; const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+function applyTheirs(p) {
+  const before = new Set(matches());
+  if (!couple.id) couple.id = p.id; else if (p.id !== couple.id) couple.id = p.id < couple.id ? p.id : couple.id;
+  couple.them = p.name; couple.theirs = p.map; couple.theirAt = Date.now();
+  const fresh = matches().filter((i) => !before.has(i) && !couple.seen.includes(i));
+  couple.seen = [...new Set([...couple.seen, ...fresh])];
+  saveCouple(); renderDatesCard();
+  return fresh;
+}
+function cpAction(act, btn) {
+  if (act === "create" || act === "accept") {
+    const name = cleanName($("#cp-name").value);
+    if (!name) { $("#cp-name").focus(); $("#cp-name").placeholder = "Add your name first"; return; }
+    couple.me = name;
+    if (act === "create") { couple.id = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => "abcdefghijklmnopqrstuvwxyz0123456789"[b % 36]).join(""); saveCouple(); renderDatesCard(); cpTab = "us"; renderCp(); kuroReact("A couple link? Ooh. Send it, send it!"); return; }
+    const fresh = applyTheirs(cpPending); cpPending = null;
+    cpTab = "swipe"; renderCp();
+    kuroReact(`Paired with ${couple.them}! Start swiping.`);
+    if (fresh.length) setTimeout(() => matchPop(fresh), 300);
+    return;
+  }
+  if (act === "paste") {
+    const p = parseCode($("#cp-paste").value);
+    if (!p) { $("#cp-paste").value = ""; $("#cp-paste").placeholder = "That link didn’t work. Paste the whole link your date sent."; return; }
+    if (!couple.me) { cpPending = p; renderCp(); return; }
+    const fresh = applyTheirs(p);
+    cpTab = "matches"; renderCp();
+    if (fresh.length) setTimeout(() => matchPop(fresh), 200); else kuroReact(`Got ${couple.them}’s picks!`);
+    return;
+  }
+  if (act === "share") {
+    const url = myLink(), text = `${couple.me || "Someone"} wants to go on food dates with you! Swipe on Minnie’s list and let’s see what we match on.`;
+    if (navigator.share) navigator.share({ title: "Food Dates", text, url }).catch(() => copyText(url, btn));
+    else copyText(url, btn);
+    return;
+  }
+  if (act === "copy") { copyText(myLink(), btn); return; }
+  if (act === "yes" || act === "no") { fling(act === "yes" ? 1 : 0); return; }
+  if (act === "undo") { if (lastSwipe !== null) { delete couple.mine[lastSwipe]; lastSwipe = null; saveCouple(); renderCp(); renderDatesCard(); } return; }
+  if (act === "spin") { doSpin(); return; }
+  if (act === "unpair-ask") { $("#cp-unpair-wrap").innerHTML = `<p class="small-note">This clears your pairing and your swipes on this phone.</p><div class="row-btns"><button class="btn ghost px" type="button" data-cp="unpair-no">Keep us</button><button class="btn px" type="button" data-cp="unpair-yes">Unpair</button></div>`; return; }
+  if (act === "unpair-no") { renderCp(); return; }
+  if (act === "unpair-yes") { couple = { id: "", me: couple.me, them: "", mine: {}, theirs: null, theirAt: 0, seen: [], spin: {} }; saveCouple(); lastSwipe = null; renderDatesCard(); cpTab = "us"; renderCp(); }
+}
+function coupleInit() {
+  renderDatesCard();
+  $("#dates-open").addEventListener("click", () => openCouple());
+  $("#sheet-body").addEventListener("click", (e) => {
+    if (sheetMode !== "couple") return;
+    const t = e.target.closest("[data-cp-tab]"); if (t) { cpTab = t.dataset.cpTab; renderCp(); return; }
+    const a = e.target.closest("[data-cp]"); if (a && !a.disabled) cpAction(a.dataset.cp, a);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (sheetMode !== "couple" || cpTab !== "swipe" || !sheet.open || /input|textarea/i.test(e.target.tagName)) return;
+    if (e.key === "ArrowRight") { e.preventDefault(); fling(1); } else if (e.key === "ArrowLeft") { e.preventDefault(); fling(0); }
+  });
+}
+function handleIncoming() {
+  const h = location.hash; if (!h.startsWith("#date=")) return;
+  try { history.replaceState(null, "", location.pathname + location.search); } catch {}
+  const p = parseCode(h.slice(6));
+  if (!p) return;
+  if (couple.me && couple.id === p.id && couple.them) { const fresh = applyTheirs(p); openCouple("matches"); if (fresh.length) setTimeout(() => matchPop(fresh), 400); return; }
+  if (couple.me) { const fresh = applyTheirs(p); openCouple("swipe"); if (fresh.length) setTimeout(() => matchPop(fresh), 400); return; }
+  cpPending = p; openCouple("us");
+}
+
 /* ---------- Wiring ---------- */
 function renderSound() { const b = $("#sound"); b.setAttribute("aria-pressed", String(!!prefs.sound)); b.innerHTML = glyphSVG(prefs.sound ? "soundOn" : "soundOff", 22); }
 function wire() {
@@ -2093,7 +2472,8 @@ function start(hot) {
   buildTrack(); renderChips(); wire(); syncControls(); renderSound(); renderAll(); queueHero();
   if (hot && typeof hot.scrollY === "number") requestAnimationFrame(() => window.scrollTo(0, hot.scrollY));
   initCloud();
-  runIntro(kuroStart);
+  coupleInit();
+  runIntro(() => { kuroStart(); handleIncoming(); });
 }
 try { if (window.claude && window.claude.hot && typeof window.claude.hot.snapshot === "function") window.claude.hot.snapshot(() => ({ ui: { ...ui }, scrollY: window.scrollY })); } catch {}
 if (window.claude && window.claude.hot && typeof window.claude.hot.ready === "function") window.claude.hot.ready(start);
