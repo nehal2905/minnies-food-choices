@@ -63,15 +63,18 @@ h1,h2,h3{text-wrap:balance}
 .hero-inner{position:relative;padding-block:18px 0}
 .hero-tag{--c:3px;display:inline-flex;align-items:center;gap:8px;padding:6px 10px 5px;background:#ff8fc8;color:#1a1222;font:700 14px/1 var(--f-pixel);letter-spacing:.12em;text-transform:uppercase;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
 .hero-title{margin-top:8px;color:#fff;font:700 clamp(34px,9.2vw,80px)/.95 var(--f-pixel);letter-spacing:.01em;
-  text-shadow:0 4px 0 #1a1222,4px 0 0 #1a1222,4px 4px 0 #1a1222,-2px 0 0 #1a1222,0 -2px 0 #1a1222,-2px -2px 0 #1a1222,4px -2px 0 #1a1222,-2px 4px 0 #1a1222,7px 8px 0 #ff5ca8}
-.hero-title .pink{color:#ffb8dc}
+  text-shadow:0 3px 0 #1a1222,3px 0 0 #1a1222,3px 3px 0 #1a1222,-2px 0 0 #1a1222,0 -2px 0 #1a1222,-2px -2px 0 #1a1222,3px -2px 0 #1a1222,-2px 3px 0 #1a1222,5px 6px 0 #1a1222}
+.hero-title .pink{color:#ff8fc8}
 @media (max-width:600px){.cap-wide{display:none}}
 .kuro-btn{--c:3px;position:absolute;top:12px;right:calc(max(12px,env(safe-area-inset-right,0px)) + 52px);z-index:2;display:grid;place-items:center;width:44px;height:44px;background:var(--material);color:var(--saffron-ink);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .kuro-btn[aria-pressed="false"]{color:var(--ink-3)}
 
 /* ---------- Kuromi ---------- */
 .kuro{position:fixed;left:0;top:0;z-index:25;width:72px;height:78px;pointer-events:none;will-change:transform}
-.kuro-bob{display:block;width:100%;height:100%;pointer-events:auto;cursor:pointer;border-radius:12px}
+.kuro-bob{display:block;width:100%;height:100%;pointer-events:none;border-radius:12px}
+@media (hover:hover) and (pointer:fine){.kuro-bob{pointer-events:auto;cursor:pointer}}
+.bubble::after{content:"";position:absolute;left:var(--tail,50%);top:100%;width:10px;height:6px;margin-left:-5px;background:#1a1222;clip-path:polygon(0 0,100% 0,50% 100%)}
+.bubble.below::after{top:auto;bottom:100%;clip-path:polygon(50% 0,100% 100%,0 100%)}
 .kuro-bob.hop{animation:kuro-hop .5s var(--spring)}
 @keyframes kuro-hop{0%{transform:none}35%{transform:translateY(-22px)}70%{transform:translateY(2px)}100%{transform:none}}
 .kuro img,.intro-kuro{display:block;width:100%;height:100%;image-rendering:pixelated;
@@ -82,7 +85,9 @@ h1,h2,h3{text-wrap:balance}
 @keyframes bub{0%{transform:scale(.6) translateY(8px);opacity:0}100%{transform:none;opacity:1}}
 .intro{position:fixed;inset:0;z-index:60;display:grid;place-items:center;overflow:hidden;padding:calc(env(safe-area-inset-top,0px) + 20px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 20px) max(16px,env(safe-area-inset-left,0px));
   background:radial-gradient(ellipse at 50% 120%,#ff5ca8 0%,rgba(255,92,168,0) 55%),linear-gradient(#0e0818,#25123c 55%,#46195a);color:#fff;text-align:center;cursor:pointer}
-.intro::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1.2px,transparent 1.6px),radial-gradient(#ffb8dc 1.2px,transparent 1.6px);background-size:46px 52px,71px 63px;background-position:0 0,23px 31px;opacity:.55;animation:tw 2.4s steps(2) infinite}
+.stars{position:absolute;left:0;top:0;width:3px;height:3px;background:transparent}
+.stars.b{animation:tw 2.2s steps(2) infinite}
+.stars.c{animation:tw 3.1s steps(2) infinite .8s}
 .intro.out{animation:intro-out .7s steps(7) forwards}
 @keyframes intro-out{to{clip-path:inset(0 0 100% 0)}}
 .intro-inner{position:relative;display:grid;justify-items:center;gap:14px;max-width:640px}
@@ -96,7 +101,8 @@ h1,h2,h3{text-wrap:balance}
 .intro-skip{font:500 13px/1 var(--f-text);color:#bfa9dd}
 .cel-quote{display:flex;align-items:center;gap:10px;margin:0 0 16px;padding:10px 12px;text-align:left;background:var(--saffron-soft);color:var(--ink);font:600 14px/1.35 var(--f-text);--c:3px}
 .cel-quote img{width:48px;height:52px;flex:none;image-rendering:pixelated}
-.hero-cap{--c:3px;display:inline-block;margin-top:16px;padding:8px 10px;background:var(--material);color:var(--ink);font:600 14px/1 var(--f-text);-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%)}
+.hero-cap{--c:3px;display:inline-block;margin-top:16px;padding:8px 11px;background:#1a1222;color:#fff;font:600 14px/1 var(--f-text);box-shadow:inset 0 -3px 0 #ff5ca8}
+@media (max-width:600px){.hero-cap{font-size:13px;margin-top:12px}}
 .sound-btn{--c:3px;position:absolute;top:12px;right:max(12px,env(safe-area-inset-right,0px));z-index:2;display:grid;place-items:center;width:44px;height:44px;background:var(--material);color:var(--ink);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .sound-btn[aria-pressed="false"]{color:var(--ink-3)}
 .kite{position:absolute;z-index:-1;width:36px;height:52px;animation:kite 2.8s steps(5) infinite alternate}
@@ -207,7 +213,7 @@ h1,h2,h3{text-wrap:balance}
 .letter::after{content:"";flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 4px,transparent 4px 8px)}
 @container (min-width:680px){.cards{columns:2;column-gap:16px}}
 .place{display:block;break-inside:avoid;margin-bottom:16px;background:var(--surface);box-shadow:inset 0 -4px 0 var(--lip)}
-.place.cleared{box-shadow:inset 0 0 0 2px var(--gold),inset 0 -4px 0 var(--lip)}
+.place.cleared .place-head{background:var(--gold-soft)}
 .place.flash{animation:flash 1.4s var(--out)}
 @keyframes flash{0%,40%{box-shadow:inset 0 0 0 4px var(--saffron)}100%{box-shadow:inset 0 0 0 0 var(--saffron)}}
 .place-head{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px 10px 8px 14px}
@@ -226,7 +232,7 @@ h1,h2,h3{text-wrap:balance}
 .dish + .dish::before{content:"";position:absolute;left:58px;right:10px;top:0;height:1px;background:repeating-linear-gradient(90deg,var(--line) 0 3px,transparent 3px 6px)}
 .dish.eaten{background:var(--mint-soft)}
 .dish.eaten::before,.dish.eaten + .dish::before{display:none}
-.tick{flex:1;min-width:0;display:grid;grid-template-columns:28px 32px minmax(0,1fr);align-items:center;gap:12px;min-height:62px;padding:10px 8px}
+.tick{flex:1;min-width:0;display:grid;grid-template-columns:28px 32px minmax(0,1fr);align-items:center;gap:12px;min-height:56px;padding:9px 8px}
 .tick:hover{background:var(--surface-2)}
 .dish.eaten .tick:hover{background:transparent}
 .box{--c:3px;display:grid;place-items:center;width:28px;height:28px;background:var(--surface);color:transparent;box-shadow:inset 0 0 0 2px var(--box-edge)}
@@ -382,7 +388,7 @@ dialog{border:0;padding:0;color:var(--ink);background:transparent;max-width:100%
   <i class="twinkle night-only" style="--x:55%;--y:38%;--d:3.1s" aria-hidden="true"></i>
   <div class="hero-inner wrap">
     <p class="hero-tag px"><span id="tag-ico"></span>Curated by Minnie</p>
-    <h1 class="hero-title">Minnie’s<br><span class="pink">Food Choices</span></h1>
+    <h1 class="hero-title"><span class="pink">Minnie’s</span><br>Food Choices</h1>
     <p class="hero-cap px" id="hero-cap">149 places · 290 dishes · every one Minnie-approved</p>
   </div>
   <button class="kuro-btn px" id="kuro-toggle" type="button" aria-label="Kuromi walks around the page" aria-pressed="true"></button>
@@ -390,6 +396,7 @@ dialog{border:0;padding:0;color:var(--ink);background:transparent;max-width:100%
 </header>
 
 <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title" hidden>
+  <i class="stars a" aria-hidden="true"></i><i class="stars b" aria-hidden="true"></i><i class="stars c" aria-hidden="true"></i>
   <div class="intro-inner">
     <p class="intro-tag px">Hyderabad · curated by Minnie</p>
     <h2 class="intro-title" id="intro-title" aria-label="Minnie’s Food Choices"></h2>
@@ -1016,13 +1023,13 @@ const FACE = {
 
 /* ---------- Medals: 7 tiers, procedural 32x36 ---------- */
 const TIERS = [
-  { name: "Steel", rim: "#a3acbd", hi: "#e9edf4", lo: "#6b7487", face: "#c9d0dc", ra: "#3b6fe0", rb: "#9cc0ff" },
-  { name: "Copper", rim: "#c8703a", hi: "#f2a877", lo: "#8a4320", face: "#e3915b", ra: "#0f8f7e", rb: "#6ee7d3" },
-  { name: "Silver", rim: "#bcc4d0", hi: "#ffffff", lo: "#7f889a", face: "#e2e7ee", ra: "#6d3fd0", rb: "#c9b8ff" },
-  { name: "Gold", rim: "#e3a008", hi: "#ffe58f", lo: "#a06800", face: "#f8cb4b", ra: "#d42f2f", rb: "#ff9d93" },
-  { name: "Emerald", rim: "#149e6a", hi: "#86ecc4", lo: "#0b6644", face: "#45c98f", ra: "#d98a06", rb: "#ffd56b" },
-  { name: "Diamond", rim: "#62c4ec", hi: "#f0ffff", lo: "#2b84b4", face: "#bdeeff", ra: "#cf2f7c", rb: "#ff9fcd" },
-  { name: "Pearl", rim: "#e6d9ef", hi: "#ffffff", lo: "#a38fb5", face: "#f8f0fb", ra: "#24357f", rb: "#f5d77a" },
+  { name: "Steel", rim: "#a3acbd", hi: "#e9edf4", lo: "#6b7487", face: "#c9d0dc", ra: "#8b5cf6", rb: "#d9c8ff" },
+  { name: "Copper", rim: "#c8703a", hi: "#f2a877", lo: "#8a4320", face: "#e3915b", ra: "#ff5ca8", rb: "#ffd0e8" },
+  { name: "Silver", rim: "#bcc4d0", hi: "#ffffff", lo: "#7f889a", face: "#e2e7ee", ra: "#2d2340", rb: "#ff8fc8" },
+  { name: "Gold", rim: "#e3a008", hi: "#ffe58f", lo: "#a06800", face: "#f8cb4b", ra: "#b0186a", rb: "#ff9ccb" },
+  { name: "Emerald", rim: "#149e6a", hi: "#86ecc4", lo: "#0b6644", face: "#45c98f", ra: "#5b2dbf", rb: "#c4b1ff" },
+  { name: "Diamond", rim: "#62c4ec", hi: "#f0ffff", lo: "#2b84b4", face: "#bdeeff", ra: "#1a1222", rb: "#ffffff" },
+  { name: "Pearl", rim: "#e6d9ef", hi: "#ffffff", lo: "#a38fb5", face: "#f8f0fb", ra: "#ff5ca8", rb: "#2d2340" },
 ];
 function medalGrid(tier, food, locked, blank) {
   const T = locked ? { rim: "#8f93a0", hi: "#b9bcc6", lo: "#6c707c", face: "#a7abb6", ra: "#7c808c", rb: "#9a9eaa" } : TIERS[tier];
@@ -1057,7 +1064,7 @@ function medalGrid(tier, food, locked, blank) {
 const HERO = {
   kiteA: () => { const p = new Pen(9, 13); p.poly([[4.5, 0.4], [8.6, 4.6], [4.5, 9.0], [0.4, 4.6]], (x, y, cx) => (cx < 4.5 ? "#ff5ca8" : "#2d2340")); p.px(4, 10, "a").px(5, 11, "a").px(4, 12, "a"); return p; },
   kiteB: () => { const p = new Pen(9, 13); p.poly([[4.5, 0.4], [8.6, 4.6], [4.5, 9.0], [0.4, 4.6]], (x, y, cx, cy) => (cy < 4.6 ? "#8b5cf6" : "#d9c8ff")); p.px(4, 10, "a").px(3, 11, "a").px(4, 12, "a"); return p; },
-  cloud: () => { const p = new Pen(26, 11); const c = (x, y, cx, cy) => (cy > 7.2 ? "e" : "w"); p.circle(7, 6.6, 3.6, c); p.circle(12.5, 4.6, 4.2, c); p.circle(18, 6.4, 3.6, c); p.rect(4, 7, 21, 9, (x, y) => (y >= 8 ? "e" : "w")); return p; },
+  cloud: () => { const p = new Pen(26, 11); const c = (x, y, cx, cy) => (cy > 7.2 ? "#e4d4fa" : "#fbf7ff"); p.circle(7, 6.6, 3.6, c); p.circle(12.5, 4.6, 4.2, c); p.circle(18, 6.4, 3.6, c); p.rect(4, 7, 21, 9, (x, y) => (y >= 8 ? "#e4d4fa" : "#fbf7ff")); return p; },
 };
 
 /* ---------- Kuromi-style mascot (24x26), poses: idle, walk1, walk2, blink, happy ---------- */
@@ -1330,8 +1337,8 @@ function verdictButton(d) {
 }
 function dishRow(d, ctx) {
   const t = save.ticks[d.key];
-  const sub = t ? (ctx === "c" ? `${d.place.name} · eaten ${when(t)}` : `Eaten ${when(t)}`) : ctx === "c" ? d.place.name : CATS[d.cat][0];
-  return `<li class="dish px${t ? " eaten" : ""}" data-key="${d.key}" data-ctx="${ctx}"><button class="tick" type="button" aria-pressed="${t ? "true" : "false"}"><span class="box px" aria-hidden="true">${glyphSVG("check", 16)}</span><span class="spw"><img class="sp s32" src="${t ? SPRB[d.cat] : SPR[d.cat]}" width="32" height="32" alt=""></span><span class="dish-text"><span class="dish-name">${esc(d.name)}</span><span class="dish-sub">${esc(sub)}</span></span></button>${t ? verdictButton(d) : ""}</li>`;
+  const sub = t ? (ctx === "c" ? `${d.place.name} · eaten ${when(t)}` : `Eaten ${when(t)}`) : ctx === "c" ? d.place.name : "";
+  return `<li class="dish px${t ? " eaten" : ""}" data-key="${d.key}" data-ctx="${ctx}"><button class="tick" type="button" aria-pressed="${t ? "true" : "false"}"><span class="box px" aria-hidden="true">${glyphSVG("check", 16)}</span><span class="spw"><img class="sp s32" src="${t ? SPRB[d.cat] : SPR[d.cat]}" width="32" height="32" alt=""></span><span class="dish-text"><span class="dish-name">${esc(d.name)}</span>${sub ? `<span class="dish-sub">${esc(sub)}</span>` : ""}</span></button>${t ? verdictButton(d) : ""}</li>`;
 }
 function placeCard(p, ds) {
   return `<article class="place px ${placeState(p)}" id="place-${p.id}"><header class="place-head"><img class="sp s48" src="${SPR[p.main]}" width="48" height="48" alt=""><div style="min-width:0"><h3 class="place-name">${esc(p.name)}</h3><p class="place-meta" id="pm-${p.id}">${placeMeta(p)}</p></div><a class="maps px" href="${mapsURL(p)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(p.name)} on Google Maps">${glyphSVG("pin", 20)}</a></header><ul class="dishes">${ds.map((d) => dishRow(d, "p")).join("")}</ul></article>`;
@@ -1356,7 +1363,7 @@ function renderList() {
   const tk = tokens(); let html = "", shown = 0;
   if (ui.view === "places") {
     let letter = null, buf = "";
-    const flush = () => { if (buf) html += `<section><h2 class="letter">${letter}</h2><div class="cards">${buf}</div></section>`; buf = ""; };
+    const flush = () => { if (buf) html += `<section><h2 class="letter">${letter === "#" ? "0–9" : letter}</h2><div class="cards">${buf}</div></section>`; buf = ""; };
     for (const p of places) {
       const placeHit = tk.length > 0 && tk.every((t) => p.search.includes(t));
       const ds = p.dishes.filter((d) => dishVisible(d) && (placeHit || tk.every((t) => d.search.includes(t) || p.search.includes(t))));
@@ -1453,7 +1460,7 @@ function toggle(key) {
     popPlate(st.P % 3 || 3); setTimeout(SFX.plate, 240);
   }
   if (quest) setTimeout(SFX.quest, 420);
-  if (!medalUp) kuroReact((newPlace ? pickLine(PLACE_LINES) : pickLine(TICK_LINES)).replace("{dish}", d.name).replace("{place}", d.place.name));
+  if (!medalUp && (newPlace || quest || Math.random() < 0.35)) kuroReact((newPlace ? pickLine(PLACE_LINES) : pickLine(TICK_LINES)).replace("{dish}", d.name).replace("{place}", d.place.name));
   let sub = "How was it?";
   if (quest) sub = `Side quest complete: ${quest.name}`;
   else if (newPlace && !medalUp && st.medals < MEDAL_TOTAL) { const r = 3 - (st.P % 3); sub = `New place! ${plural(r, "more", "more")} to ${MEDALS[st.medals][0]}`; }
@@ -1650,7 +1657,7 @@ function confetti(T) {
   const cv = $("#confetti"), dpr = Math.min(2, window.devicePixelRatio || 1), W = window.innerWidth, H = window.innerHeight;
   cv.width = W * dpr; cv.height = H * dpr;
   const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const cols = [T.rim, T.hi, T.ra, T.rb, "#ffd54a", "#ef7b24", "#66cc5a", "#ff9ec0"];
+  const cols = ["#ff5ca8", "#ff8fc8", "#8b5cf6", "#c4b1ff", "#ffffff", "#2d2340", T.rim];
   const parts = Array.from({ length: 150 }, () => ({ x: W / 2 + (Math.random() - 0.5) * 90, y: H * 0.4, vx: (Math.random() - 0.5) * 14, vy: -Math.random() * 13 - 4, s: 4 + 2 * Math.floor(Math.random() * 3), c: cols[Math.floor(Math.random() * cols.length)], ph: Math.random() * 6.3, vr: 0.08 + Math.random() * 0.22 }));
   const t0 = performance.now(); let last = t0;
   const frame = (now) => {
@@ -1707,7 +1714,7 @@ function drawHero() {
     const cloud = HERO.cloud().g;
     [[0.06, 5], [0.34, 13], [0.55, 4]].forEach(([fx, y]) => {
       const ox = Math.round(W * fx);
-      cloud.forEach((row, yy) => row.forEach((v, xx) => { if (v) R(ox + xx, y + yy, 1, 1, PAL[v]); }));
+      cloud.forEach((row, yy) => row.forEach((v, xx) => { if (v) R(ox + xx, y + yy, 1, 1, v[0] === "#" ? v : PAL[v]); }));
     });
   }
   for (let x = 0; x < W; x++) {
@@ -1866,7 +1873,14 @@ const KURO = { frames: {}, x: 0, y: 0, tx: 0, ty: 0, state: "idle", until: 0, fa
 for (const f of ["idle", "walk1", "walk2", "blink", "happy"]) KURO.frames[f] = gridURL(kuromiGrid(f));
 const kuroOn = () => prefs.kuro !== false;
 function kuroSize() { const el = $("#kuro"); return [el.offsetWidth || 72, el.offsetHeight || 78]; }
-function kuroBounds() { const [w, h] = kuroSize(); return { x0: 8, x1: Math.max(9, window.innerWidth - w - 8), y0: 64, y1: Math.max(65, window.innerHeight - h - 90) }; }
+const vw = () => document.documentElement.clientWidth || window.innerWidth;
+const vh = () => document.documentElement.clientHeight || window.innerHeight;
+const floorMode = () => vw() < 760 || matchMedia("(pointer: coarse)").matches;
+function kuroBounds() {
+  const [w, h] = kuroSize(), x1 = Math.max(9, vw() - w - 8);
+  if (floorMode()) { const y = Math.max(64, vh() - h - 10); return { x0: 8, x1, y0: y, y1: y }; }
+  return { x0: 8, x1, y0: 72, y1: Math.max(73, vh() - h - 24) };
+}
 function kuroImg(f) { if (KURO.cur !== f) { KURO.cur = f; $("#kuro-img").src = KURO.frames[f]; } }
 function kuroPlace() {
   $("#kuro").style.transform = `translate3d(${Math.round(KURO.x)}px,${Math.round(KURO.y)}px,0)`;
@@ -1884,8 +1898,9 @@ function kuroSay(text, ms = 3800) {
   const bw = bub.offsetWidth; let off = w / 2 - bw / 2;
   const abs = KURO.x + off;
   if (abs < 8) off += 8 - abs;
-  if (abs + bw > window.innerWidth - 8) off -= abs + bw - (window.innerWidth - 8);
+  if (abs + bw > vw() - 8) off -= abs + bw - (vw() - 8);
   bub.style.left = off + "px";
+  bub.style.setProperty("--tail", Math.min(bw - 12, Math.max(12, w / 2 - off)) + "px");
   bub.style.animation = "none"; void bub.offsetWidth; bub.style.animation = "";
   KURO.state = "talk"; KURO.until = performance.now() + ms;
 }
@@ -1928,6 +1943,10 @@ function runIntro(done) {
   const intro = $("#intro");
   if (seen) { done(); return; }
   intro.hidden = false;
+  const starCols = ["#ffffff", "#ffd0ec", "#c4b1ff"];
+  $$(".stars", intro).forEach((el, k) => {
+    el.style.boxShadow = Array.from({ length: 48 }, () => `${(Math.random() * 100).toFixed(1)}vw ${(Math.random() * 100).toFixed(1)}vh 0 ${Math.random() < 0.25 ? 1 : 0}px ${starCols[(k + Math.floor(Math.random() * 3)) % 3]}`).join(",");
+  });
   const title = "Minnie’s Food Choices", tEl = $("#intro-title"), kuro = $("#intro-kuro"), bub = $("#intro-bubble");
   const timers = [];
   const later = (fn, ms) => timers.push(setTimeout(fn, ms));
