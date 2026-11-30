@@ -65,13 +65,10 @@ h1,h2,h3{text-wrap:balance}
 .hero canvas{position:absolute;left:0;top:0;z-index:-2;image-rendering:pixelated}
 .hero-inner{position:relative;padding-block:18px 0}
 .hero-tag{--c:3px;display:inline-flex;align-items:center;gap:8px;padding:6px 10px 5px;background:#ff8fc8;color:#1a1222;font:var(--px-w) 16px/16px var(--f-pixel);letter-spacing:0;text-transform:uppercase;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);font-size-adjust:var(--fsa)}
-@media (max-width:400px){.tag-long{display:none}}
 .hero-title{margin-top:8px;color:#fff;font:var(--px-w) 56px/56px var(--f-pixel);letter-spacing:0;
   text-shadow:0 2px 0 #1a1222,2px 0 0 #1a1222,2px 2px 0 #1a1222,0 -1px 0 #1a1222,-1px 0 0 #1a1222;font-size-adjust:var(--fsa)}
 .hero-title .pink{color:#ff8fc8}
 @media (max-width:600px){.cap-wide{display:none}}
-.kuro-btn{--c:3px;position:absolute;top:12px;right:calc(max(12px,env(safe-area-inset-right,0px)) + 52px);z-index:2;display:grid;place-items:center;width:44px;height:44px;background:var(--material);color:var(--saffron-ink);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.kuro-btn[aria-pressed="false"]{color:var(--ink-3)}
 
 /* ---------- Kuromi ---------- */
 .kuro{position:fixed;left:0;top:0;z-index:25;width:72px;height:78px;pointer-events:none;will-change:transform}
@@ -252,18 +249,15 @@ textarea.field{min-height:72px;padding:10px 12px;font:500 16px/1.4 var(--f-text)
 .spin-meta{color:var(--ink-2);font:500 14px/1.4 var(--f-text);font-size-adjust:var(--tsa)}
 .hero-cap{--c:3px;display:inline-block;margin-top:16px;padding:8px 11px;background:#1a1222;color:#fff;font:600 14px/1 var(--f-text);box-shadow:inset 0 -3px 0 #ff5ca8;font-size-adjust:var(--tsa)}
 @media (max-width:600px){.hero-cap{font-size:13px;margin-top:12px}}
-.sound-btn{--c:3px;position:absolute;top:12px;right:max(12px,env(safe-area-inset-right,0px));z-index:2;display:grid;place-items:center;width:44px;height:44px;background:var(--material);color:var(--ink);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.sound-btn[aria-pressed="false"]{color:var(--ink-3)}
-.theme-btn{--c:3px;position:absolute;top:12px;right:calc(max(12px,env(safe-area-inset-right,0px)) + 104px);z-index:2;display:grid;place-items:center;width:44px;height:44px;background:var(--material);color:var(--mint-ink);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.theme-btn{--c:3px;position:absolute;top:12px;right:max(12px,env(safe-area-inset-right,0px));z-index:2;display:grid;place-items:center;width:44px;height:44px;background:var(--material);color:var(--mint-ink);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .theme-btn .glyph{transition:transform .35s var(--spring)}
 .theme-btn:active .glyph{transform:rotate(-25deg) scale(.88)}
 /* Pixel level: a slider from Smooth (no pixel font) to Max (everything pixel). Default "Pixel" has no attribute. */
 :root[data-px="smooth"]{--f-pixel:var(--f-sys);--px-w:750}
 :root[data-px="soft"]{--f-pixel:"Jersey 15", system-ui, sans-serif;--fsa:cap-height .63}
 :root[data-px="max"]{--f-text:"Jersey 15", system-ui, sans-serif;--tsa:ex-height .5}
-.px-btn{--c:3px;position:absolute;top:12px;right:calc(max(12px,env(safe-area-inset-right,0px)) + 156px);z-index:2;display:grid;place-items:center;width:44px;height:44px;background:var(--material);color:var(--saffron-ink);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.px-btn{--c:3px;position:absolute;top:12px;right:calc(max(12px,env(safe-area-inset-right,0px)) + 52px);z-index:2;display:grid;place-items:center;width:44px;height:44px;background:var(--material);color:var(--saffron-ink);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .px-btn[aria-expanded="true"]{background:var(--saffron);color:#1a1222}
-@media (max-width:370px){body .kuro-btn{right:calc(max(12px,env(safe-area-inset-right,0px)) + 48px)}body .theme-btn{right:calc(max(12px,env(safe-area-inset-right,0px)) + 96px)}body .px-btn{right:calc(max(12px,env(safe-area-inset-right,0px)) + 144px)}}
 .pxpop{--c:5px;position:absolute;z-index:45;width:min(320px,calc(100vw - 24px));padding:14px 16px 14px;background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink),inset 0 -7px 0 var(--lip)}
 .pxpop-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .pxpop-done{--c:3px;min-height:36px;padding:0 14px;background:var(--ink);color:var(--surface);font:750 14px/1 var(--f-sys)}
@@ -593,8 +587,6 @@ dialog{border:0;padding:0;color:var(--ink);background:transparent;max-width:100%
     <h1 class="hero-title"><span class="pink">Minnie’s</span><br>Food Choices</h1>
     <p class="hero-cap px" id="hero-cap">149 places · 290 dishes · every one Minnie-approved</p>
   </div>
-  <button class="kuro-btn px" id="kuro-toggle" type="button" aria-label="Kuromi walks around the page" aria-pressed="true"></button>
-  <button class="sound-btn px" id="sound" type="button" aria-label="Sound effects" aria-pressed="true"></button>
   <button class="theme-btn px" id="theme-toggle" type="button" aria-label="Switch to night mode"></button>
   <button class="px-btn px" id="px-toggle" type="button" aria-label="Pixel level" aria-expanded="false" aria-controls="pxpop" title="Pixel level"></button>
 </header>
@@ -1548,7 +1540,6 @@ function questProgress(q) {
 /* ---------- Sound ---------- */
 let actx = null;
 function audio() {
-  if (!prefs.sound) return null;
   try {
     actx = actx || new (window.AudioContext || window.webkitAudioContext)();
     if (actx.state === "suspended") actx.resume();
@@ -2035,8 +2026,8 @@ function drawHero() {
   const R = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
   const disc = (cx, cy, r, c) => { for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) if (x * x + y * y <= r * r + r * 0.8) R(cx + x, cy + y, 1, 1, c); };
   const cx = Math.round(W * (W * S < 420 ? 0.845 : W * S < 600 ? 0.8 : 0.74));
-  // The three hero buttons cover the top-right 170px; only draw the sun/moon where it shows in full.
-  const orb = cx * S + 30 < bw - 170;
+  // The two hero buttons cover the top-right ~120px; only draw the sun/moon where it shows in full.
+  const orb = cx * S + 30 < bw - 125;
   if (night) {
     for (let i = 0; i < (W * H) / 50; i++) { const x = Math.floor(rnd() * W), y = Math.floor(rnd() * G * 0.6); R(x, y, 1, 1, rnd() < 0.3 ? "#fff1b8" : rnd() < 0.5 ? "#c9d4ff" : "#ffffff"); }
     if (orb) { disc(cx, 9, 5, "#f6efd6"); R(cx - 2, 7, 2, 2, "#ddd3b4"); R(cx + 1, 11, 2, 1, "#ddd3b4"); R(cx + 2, 6, 1, 1, "#ddd3b4"); }
@@ -2205,7 +2196,7 @@ const INTRO_LINES = ["Hmph! You found Minnie’s food list.", "Every dish in her
 const pickLine = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const KURO = { frames: {}, x: 0, y: 0, tx: 0, ty: 0, state: "idle", until: 0, face: 1, ft: 0, step: 0, last: 0, raf: 0, cur: "", started: false };
 for (const f of ["idle", "walk1", "walk2", "blink", "happy"]) KURO.frames[f] = gridURL(kuromiGrid(f));
-const kuroOn = () => prefs.kuro !== false;
+const kuroOn = () => true;
 function kuroSize() { const el = $("#kuro"); return [el.offsetWidth || 72, el.offsetHeight || 78]; }
 const vw = () => document.documentElement.clientWidth || window.innerWidth;
 const vh = () => document.documentElement.clientHeight || window.innerHeight;
@@ -2272,7 +2263,6 @@ function kuroStart() {
   setTimeout(() => kuroReact("Welcome to Minnie’s list! Tick what you eat."), 600);
 }
 function kuroStop() { cancelAnimationFrame(KURO.raf); $("#kuro").hidden = true; $("#kuro-bubble").hidden = true; }
-function renderKuroBtn() { const b = $("#kuro-toggle"); b.setAttribute("aria-pressed", String(kuroOn())); b.innerHTML = glyphSVG("skull", 22); }
 function runIntro(done) {
   let seen = false;
   try { seen = sessionStorage.getItem("hfq-intro") === "1"; } catch {}
@@ -2819,7 +2809,6 @@ function renderTheme() {
   b.setAttribute("aria-label", dark ? "Switch to day mode" : "Switch to night mode");
   b.title = dark ? "Day mode" : "Night mode";
 }
-function renderSound() { const b = $("#sound"); b.setAttribute("aria-pressed", String(!!prefs.sound)); b.innerHTML = glyphSVG(prefs.sound ? "soundOn" : "soundOff", 22); }
 function wire() {
   $("#q-ico").innerHTML = glyphSVG("search", 20);
   $("#q-clear").innerHTML = glyphSVG("close", 16);
@@ -2834,18 +2823,12 @@ function wire() {
   $("#kite2").src = gridURL(outline(HERO.kiteB().g));
   $("#hero-cap").innerHTML = `${places.length} places<span class="cap-wide"> · ${dishes.length} dishes</span> · all Minnie-approved`;
   $("#tag-ico").innerHTML = glyphSVG("skull", 14);
-  renderKuroBtn();
-  $("#kuro-toggle").addEventListener("click", () => {
-    prefs.kuro = !kuroOn(); store.set(PREF_KEY, prefs); renderKuroBtn();
-    if (kuroOn()) kuroStart(); else kuroStop();
-  });
   const pokeKuro = () => { SFX.rate(); kuroHop(); kuroSay(pickLine(IDLE_LINES)); };
   $("#kuro-bob").addEventListener("click", pokeKuro);
   window.addEventListener("resize", () => { const b = kuroBounds(); KURO.x = Math.min(Math.max(KURO.x, b.x0), b.x1); KURO.y = Math.min(Math.max(KURO.y, b.y0), b.y1); if (KURO.state === "walk") kuroNewTarget(); });
   document.addEventListener("visibilitychange", () => { if (!KURO.started || !kuroOn()) return; if (document.hidden) cancelAnimationFrame(KURO.raf); else { KURO.last = 0; KURO.raf = requestAnimationFrame(kuroLoop); } });
   $("#of-places").textContent = "/" + places.length; $("#of-dishes").textContent = "/" + dishes.length; $("#of-medals").textContent = "/" + MEDAL_TOTAL;
 
-  $("#sound").addEventListener("click", () => { prefs.sound = !prefs.sound; store.set(PREF_KEY, prefs); renderSound(); if (prefs.sound) SFX.rate(); });
   renderTheme();
   wirePx();
   $("#theme-toggle").addEventListener("click", () => {
@@ -2947,7 +2930,7 @@ function start(hot) {
     if (u.cat === "all" || CATS[u.cat]) ui.cat = u.cat;
     ui.hideEaten = !!u.hideEaten;
   }
-  buildTrack(); renderModes(); renderChips(); wire(); syncControls(); renderSound(); renderAll(); queueHero();
+  buildTrack(); renderModes(); renderChips(); wire(); syncControls(); renderAll(); queueHero();
   $("#modes").addEventListener("click", (e) => { const b = e.target.closest("[data-mode]"); if (b) setMode(b.dataset.mode); });
   if (hot && typeof hot.scrollY === "number") requestAnimationFrame(() => window.scrollTo(0, hot.scrollY));
   initCloud();
