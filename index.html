@@ -71,8 +71,9 @@ h1,h2,h3{text-wrap:balance}
 
 /* ---------- Kuromi ---------- */
 .kuro{position:fixed;left:0;top:0;z-index:25;width:72px;height:78px;pointer-events:none;will-change:transform}
-.kuro-bob{display:block;width:100%;height:100%;pointer-events:none;border-radius:12px}
-@media (hover:hover) and (pointer:fine){.kuro-bob{pointer-events:auto;cursor:pointer}}
+.kuro-bob{display:block;width:100%;height:100%;padding:0;border:0;background:none;pointer-events:auto;cursor:pointer;border-radius:12px;touch-action:manipulation;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.kuro-bob img{pointer-events:none}
+.kuro.floor{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 6px)}
 .bubble::after{content:"";position:absolute;left:var(--tail,50%);top:100%;width:10px;height:6px;margin-left:-5px;background:#1a1222;clip-path:polygon(0 0,100% 0,50% 100%)}
 .bubble.below::after{top:auto;bottom:100%;clip-path:polygon(50% 0,100% 100%,0 100%)}
 .kuro-bob.hop{animation:kuro-hop .5s var(--spring)}
@@ -129,7 +130,20 @@ h1,h2,h3{text-wrap:balance}
 .cp-tabs .badge-n{--c:2px;display:inline-block;min-width:18px;margin-left:5px;padding:3px 5px;vertical-align:1px;background:var(--saffron);color:#1a1222;font:700 11px/1 var(--f-text)}
 .cp-lede{text-align:center;color:var(--ink-2);font:500 15px/1.4 var(--f-text)}
 .cp-lede b{color:var(--ink)}
-.stage{position:relative;height:420px;max-width:340px;width:100%;margin:0 auto}
+.stage{position:relative;height:clamp(300px,52dvh,420px);max-width:340px;width:100%;margin:0 auto}
+@supports not (height:1dvh){.stage{height:clamp(300px,52vh,420px)}}
+.dcard img{-webkit-touch-callout:none;-webkit-user-drag:none}
+@media (max-height:780px){
+  body .stage{height:clamp(220px,calc(100dvh - 400px),380px)}
+  body .dcard{gap:6px;padding:14px 14px}
+  body .dcard .sp{width:80px;height:80px}
+  body .dcard-name{font-size:19px}
+  body .swipe-lede{display:none}
+  body .swipe-btns .yes{width:66px;height:66px}
+  body .swipe-btns .no{width:54px;height:54px}
+  body .swipe-btns .undo{width:44px;height:44px}
+  body .cp{gap:10px}
+}
 .dcard{--c:6px;position:absolute;inset:0;display:grid;justify-items:center;align-content:center;gap:10px;padding:22px 18px;text-align:center;background:var(--surface);box-shadow:inset 0 -5px 0 var(--lip),inset 0 0 0 2px var(--line);touch-action:pan-y;user-select:none;cursor:grab;transition:transform .3s var(--out)}
 .dcard.under{transform:scale(.94) translateY(14px);filter:brightness(.97);pointer-events:none}
 .dcard .sp{width:128px;height:128px}
@@ -178,7 +192,7 @@ h1,h2,h3{text-wrap:balance}
 .pairbox label{font:650 13px/1 var(--f-text);color:var(--ink-2)}
 .field{--c:3px;width:100%;min-height:48px;padding:0 12px;border:0;background:var(--surface-2);color:var(--ink);font:500 17px/1 var(--f-text);box-shadow:inset 0 0 0 2px var(--box-edge)}
 .field:focus{outline:none;box-shadow:inset 0 0 0 2px var(--focus)}
-textarea.field{min-height:72px;padding:10px 12px;font:500 14px/1.4 var(--f-text);resize:vertical}
+textarea.field{min-height:72px;padding:10px 12px;font:500 16px/1.4 var(--f-text);resize:vertical}
 .linkbox{--c:3px;padding:10px 12px;background:var(--surface-2);font:500 13px/1.4 var(--f-text);color:var(--ink-2);word-break:break-all;user-select:all}
 .row-btns{display:flex;flex-wrap:wrap;gap:8px}
 .row-btns .btn{flex:1 1 150px}
@@ -187,6 +201,9 @@ textarea.field{min-height:72px;padding:10px 12px;font:500 14px/1.4 var(--f-text)
 .couple-names{display:flex;align-items:center;justify-content:center;gap:10px;font:700 22px/1.1 var(--f-pixel)}
 .couple-names img{width:30px;height:27px;image-rendering:pixelated}
 .small-note{text-align:center;font:500 13px/1.4 var(--f-text);color:var(--ink-3)}
+.sync-line{display:flex;align-items:center;justify-content:center;gap:7px;color:var(--ink-2)}
+.live-dot{flex:none;width:8px;height:8px;background:var(--ink-3)}
+.sync-line.live .live-dot{background:#ff5ca8;animation:blink 1.4s steps(2) infinite}
 .danger{color:var(--tomato);font:650 14px/1 var(--f-text);min-height:44px}
 .spin-stage{--c:6px;display:grid;justify-items:center;gap:8px;padding:22px 16px;text-align:center;background:var(--surface)}
 .spin-stage .sp{width:112px;height:112px}
@@ -210,6 +227,28 @@ textarea.field{min-height:72px;padding:10px 12px;font:500 14px/1.4 var(--f-text)
 
 /* ---------- Layout ---------- */
 .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding-block:18px 56px}
+/* Phone tab bar: list first, Food Dates and Medals one tap away */
+.tabbar{display:none}
+@media (max-width:760px){
+  :root{--tabbar:64px}
+  .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:28;display:grid;grid-template-columns:repeat(3,1fr);height:calc(var(--tabbar) + env(safe-area-inset-bottom,0px));padding:4px max(8px,env(safe-area-inset-left,0px)) env(safe-area-inset-bottom,0px) max(8px,env(safe-area-inset-right,0px));
+    background:var(--material);-webkit-backdrop-filter:saturate(170%) blur(18px);backdrop-filter:saturate(170%) blur(18px);box-shadow:inset 0 2px 0 var(--line)}
+  .tabbar button{position:relative;display:grid;justify-items:center;align-content:center;gap:3px;min-height:56px;font:650 11px/1.1 var(--f-text);color:var(--ink-2);touch-action:manipulation}
+  .tabbar button[aria-current="page"]{color:var(--saffron-ink)}
+  .tb-ico img{display:block;width:32px;height:32px;image-rendering:pixelated}
+  .tb-ico .h{width:27px;height:24px;margin:4px 0}
+  .tb-badge{position:absolute;top:4px;left:calc(50% + 10px);min-width:18px;padding:3px 5px;background:#ff5ca8;color:#fff;font:700 11px/1 var(--f-text);text-align:center}
+  .layout{padding-block:12px calc(var(--tabbar) + env(safe-area-inset-bottom,0px) + 40px)}
+  .side .dates,.side .medals-card{display:none}
+  body .toast-wrap{bottom:calc(var(--tabbar) + env(safe-area-inset-bottom,0px) + 10px)}
+  body .kuro.floor{bottom:calc(var(--tabbar) + env(safe-area-inset-bottom,0px) + 4px)}
+  body .hud{padding:14px 14px 12px;gap:12px}
+  .hud .rank-medal{width:48px;height:54px}
+  .hud .rank{font-size:22px}
+  .hud .plates .sp{width:40px;height:40px}
+  .hud .track-legend{display:none}
+  .hero-title{font-size:clamp(30px,8.4vw,44px)}
+}
 .side{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-content:start;min-width:0}
 .side > *{min-width:0}
 @media (min-width:720px) and (max-width:1023px){.side{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -385,7 +424,7 @@ dialog{border:0;padding:0;color:var(--ink);background:transparent;max-width:100%
 .sheet{width:min(760px,100%);margin:auto auto 0}
 @media (min-width:760px){.sheet{margin:auto}}
 .sheet::backdrop{background:var(--scrim);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-.sheet-panel{--c:6px;display:flex;flex-direction:column;max-height:min(90vh,920px);background:var(--bg);padding-bottom:env(safe-area-inset-bottom,0px)}
+.sheet-panel{--c:6px;display:flex;flex-direction:column;max-height:min(92dvh,920px);background:var(--bg);padding-bottom:env(safe-area-inset-bottom,0px)}
 .sheet[open] .sheet-panel{animation:sheet-up .44s var(--spring)}
 .sheet.closing .sheet-panel{animation:sheet-down .22s var(--out) forwards}
 .sheet.closing::backdrop{opacity:0;transition:opacity .2s}
@@ -498,7 +537,7 @@ dialog{border:0;padding:0;color:var(--ink);background:transparent;max-width:100%
   </div>
 </div>
 
-<div class="kuro" id="kuro" hidden><span class="kuro-bob" id="kuro-bob" role="button" tabindex="0" aria-label="Kuromi. Tap for a line."><img id="kuro-img" alt="" width="72" height="78"></span><div class="bubble px" id="kuro-bubble" hidden></div></div>
+<div class="kuro" id="kuro" hidden><button class="kuro-bob" id="kuro-bob" type="button" aria-label="Kuromi. Tap for a line."><img id="kuro-img" alt="" width="72" height="78" draggable="false"></button><div class="bubble px" id="kuro-bubble" hidden></div></div>
 
 <div class="layout wrap">
   <aside class="side" aria-label="Your progress">
@@ -574,6 +613,12 @@ dialog{border:0;padding:0;color:var(--ink);background:transparent;max-width:100%
     <p class="foot">Every dish here is one of Minnie’s picks, which makes this the most trustworthy food list in Hyderabad. Each person who opens the page keeps their own ticks. Map links run a Google Maps search for the place.</p>
   </main>
 </div>
+
+<nav class="tabbar" id="tabbar" aria-label="Sections">
+  <button type="button" data-tb="list" aria-current="page"><span class="tb-ico" id="tb-list"></span><span>Minnie’s list</span></button>
+  <button type="button" data-tb="dates"><span class="tb-ico" id="tb-dates"></span><span>Food Dates</span><b class="tb-badge" id="tb-dates-n" hidden></b></button>
+  <button type="button" data-tb="medals"><span class="tb-ico" id="tb-medals"></span><span>Medals</span><b class="tb-badge" id="tb-medals-n" hidden></b></button>
+</nav>
 
 <div class="toast-wrap"><div class="toast px" id="toast" role="status" hidden>
   <div class="toast-main"><img class="sp s32" id="toast-img" alt="" width="32" height="32"><div style="min-width:0"><p class="toast-title" id="toast-title"></p><p class="toast-sub" id="toast-sub"></p></div></div>
@@ -1411,6 +1456,7 @@ function renderHUD(st, platesFull) {
   }
 }
 function renderShelf(st) {
+  setTimeout(updateTabbar, 0);
   const dates = medalDates(st);
   const start = Math.max(0, Math.min(st.medals - 2, MEDAL_TOTAL - 5));
   let html = "";
@@ -1805,7 +1851,7 @@ function drawHero() {
   ctx.putImageData(img, 0, 0);
   const R = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
   const disc = (cx, cy, r, c) => { for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) if (x * x + y * y <= r * r + r * 0.8) R(cx + x, cy + y, 1, 1, c); };
-  const cx = Math.round(W * (W * S < 600 ? 0.8 : 0.74));
+  const cx = Math.round(W * (W * S < 420 ? 0.845 : W * S < 600 ? 0.8 : 0.74));
   if (night) {
     for (let i = 0; i < (W * H) / 50; i++) { const x = Math.floor(rnd() * W), y = Math.floor(rnd() * G * 0.6); R(x, y, 1, 1, rnd() < 0.3 ? "#fff1b8" : rnd() < 0.5 ? "#c9d4ff" : "#ffffff"); }
     disc(cx, 9, 5, "#f6efd6"); R(cx - 2, 7, 2, 2, "#ddd3b4"); R(cx + 1, 11, 2, 1, "#ddd3b4"); R(cx + 2, 6, 1, 1, "#ddd3b4");
@@ -1984,7 +2030,9 @@ function kuroBounds() {
 }
 function kuroImg(f) { if (KURO.cur !== f) { KURO.cur = f; $("#kuro-img").src = KURO.frames[f]; } }
 function kuroPlace() {
-  $("#kuro").style.transform = `translate3d(${Math.round(KURO.x)}px,${Math.round(KURO.y)}px,0)`;
+  const floor = floorMode(), el = $("#kuro");
+  if (el.classList.contains("floor") !== floor) el.classList.toggle("floor", floor);
+  el.style.transform = floor ? `translate3d(${Math.round(KURO.x)}px,0,0)` : `translate3d(${Math.round(KURO.x)}px,${Math.round(KURO.y)}px,0)`;
   $("#kuro-img").style.transform = `scaleX(${KURO.face})`;
 }
 function kuroNewTarget() {
@@ -1995,7 +2043,7 @@ function kuroNewTarget() {
 function kuroSay(text, ms = 3800) {
   const bub = $("#kuro-bubble"), [w] = kuroSize();
   bub.textContent = text; bub.hidden = false; bub.style.left = "0px";
-  bub.classList.toggle("below", KURO.y < 110);
+  bub.classList.toggle("below", !floorMode() && KURO.y < 110);
   const bw = bub.offsetWidth; let off = w / 2 - bw / 2;
   const abs = KURO.x + off;
   if (abs < 8) off += 8 - abs;
@@ -2116,13 +2164,14 @@ function compat() {
   if (!couple.theirs) return null;
   let both = 0, agree = 0;
   for (const k in couple.mine) if (k in couple.theirs) { both++; if (couple.mine[k] === couple.theirs[k]) agree++; }
-  return both >= 5 ? { pct: Math.round((agree / both) * 100), both } : { pct: null, both };
+  return { pct: both >= 5 ? Math.round((agree / both) * 100) : null, both, agree, mineN: Object.keys(couple.mine).length, theirN: Object.keys(couple.theirs).length };
 }
 const themName = () => couple.them || "your date";
 const kuroImgTag = (cls) => `<img class="k ${cls}" src="${KURO.frames.happy}" alt="" width="44" height="48">`;
 const heartTag = () => `<img class="h" src="${HEART}" alt="" width="27" height="24">`;
 
 function renderDatesCard() {
+  if ($("#tabbar") && $("#tb-dates-n")) setTimeout(updateTabbar, 0);
   $("#dates-art").innerHTML = kuroImgTag("") + heartTag() + kuroImgTag("r");
   const st = $("#dates-stats"), m = matches(), c = compat();
   if (couple.id && couple.them) {
@@ -2167,10 +2216,11 @@ function usHTML() {
   const c = compat(), m = matches().length;
   const head = couple.them
     ? `<div class="couple-names"><span>${esc(couple.me || "You")}</span><img src="${HEART}" alt="and" width="30" height="27"><span>${esc(couple.them)}</span></div>
-       <p class="small-note">${m} ${m === 1 ? "match" : "matches"}${c && c.pct !== null ? ` · ${c.pct}% food compatible` : ""} · last picks from ${esc(couple.them)} ${when(couple.theirAt)}</p>`
-    : `<p class="cp-lede">Your couple link is ready. Send it to your date. When they open it on their phone and add their name, you are paired.</p>`;
+       <p class="small-note">${m} ${m === 1 ? "match" : "matches"}${c && c.pct !== null ? ` · ${c.pct}% food compatible` : ""} · you swiped ${c.mineN}, ${esc(couple.them)} swiped ${c.theirN}</p>${syncLine()}`
+    : `<p class="cp-lede">Your couple link is ready. Send it to your date once. When they open it on their phone and add their name, you are paired${API ? " and everything syncs live" : ""}.</p>${syncLine()}`;
+  const liveOn = API && LIVE.ok !== false;
   return `${head}
-    <div class="pairbox px"><h3>${couple.them ? "Send your latest picks" : "Send this to your date"}</h3><p>${couple.them ? `Swiped more? Send ${esc(couple.them)} a fresh link so their phone sees your new picks.` : "It carries your name and your swipes. Nothing is stored online."}</p>
+    <div class="pairbox px"><h3>${couple.them ? (liveOn ? "Invite link" : "Send your latest picks") : "Send this to your date"}</h3><p>${couple.them ? (liveOn ? `You’re synced live, so there’s nothing to send. Keep this link in case ${esc(couple.them)} switches phones.` : `Swiped more? Send ${esc(couple.them)} a fresh link so their phone sees your new picks.`) : (liveOn ? "Once they open it, your swipes and matches sync between both phones by themselves." : "It carries your name and your swipes.")}</p>
       <div class="linkbox px" id="cp-link">${esc(myLink())}</div>
       <div class="row-btns"><button class="btn px" type="button" data-cp="share">Send to ${esc(themName())}</button><button class="btn ghost px" type="button" data-cp="copy">Copy link</button></div></div>
     <div class="pairbox px"><h3>${couple.them ? `Got a new link from ${esc(couple.them)}?` : "Got a link from your date?"}</h3><label for="cp-paste">Paste it here</label><textarea class="field px" id="cp-paste" placeholder="https://minnies-food-choices.vercel.app/#date=…"></textarea><button class="btn ghost px" type="button" data-cp="paste">${couple.them ? "Update matches" : "Pair up"}</button></div>
@@ -2180,29 +2230,29 @@ function nextCard(skip = 0) { const order = deckOrder(); let n = 0; for (const i
 function cardHTML(i, under) {
   const d = dishes[i], theirs = couple.theirs && couple.theirs[i] === 1;
   return `<div class="dcard px${under ? " under" : ""}" ${under ? 'aria-hidden="true"' : `id="dcard" data-i="${i}"`}><span class="stamp yes px">Date it</span><span class="stamp no px">Skip</span>
-    <img class="sp" src="${SPR[d.cat]}" alt="" width="128" height="128"><p class="dcard-name">${esc(d.name)}</p><p class="dcard-place">at ${esc(d.place.name)}</p><p class="dcard-cat">${esc(CATS[d.cat][0])}</p>
+    <img class="sp" src="${SPR[d.cat]}" alt="" width="128" height="128" draggable="false"><p class="dcard-name">${esc(d.name)}</p><p class="dcard-place">at ${esc(d.place.name)}</p><p class="dcard-cat">${esc(CATS[d.cat][0])}</p>
     ${theirs && !under ? `<span class="dcard-their px">${esc(couple.them)} wants this one</span>` : `<span class="dcard-tag px">Minnie-approved</span>`}</div>`;
 }
 function swipeHTML() {
   const i = nextCard(), total = Object.keys(couple.mine).length;
   if (i === null) return `<div class="spin-stage px"><img class="sp" src="${SPR.plateFull}" alt="" width="112" height="112"><p class="spin-name">All swiped!</p><p class="spin-meta">You went through all ${dishes.length} dishes. Send ${esc(themName())} your picks from the Us tab.</p></div>`;
   const j = nextCard(1);
-  return `<p class="cp-lede">Swipe right on dishes you’d eat with <b>${esc(themName())}</b>.</p>
+  return `<p class="cp-lede swipe-lede">Swipe right on dishes you’d eat with <b>${esc(themName())}</b>.</p>
     <div class="stage" id="stage">${j !== null ? cardHTML(j, true) : ""}${cardHTML(i, false)}</div>
     <div class="swipe-btns"><button class="undo px" type="button" data-cp="undo" aria-label="Undo last swipe"${lastSwipe === null ? " disabled" : ""}>${glyphSVG("back", 18)}</button><button class="no px" type="button" data-cp="no" aria-label="Skip this dish">${glyphSVG("close", 22)}</button><button class="yes px" type="button" data-cp="yes" aria-label="Date it"><img src="${HEART}" alt="" width="36" height="32"></button></div>
-    <p class="swipe-count">${total} of ${dishes.length} swiped${couple.them ? "" : " · pair up in the Us tab to see matches"}</p>`;
+    <p class="swipe-count">${total} of ${dishes.length} swiped${couple.them ? "" : " · pair up in the Us tab to see matches"}</p>${syncLine()}`;
 }
 function bindDeck() {
   const card = $("#dcard"); if (!card) return;
   let x0 = null, dx = 0;
-  card.addEventListener("pointerdown", (e) => { x0 = e.clientX; dx = 0; card.setPointerCapture(e.pointerId); card.style.transition = "none"; });
+  card.addEventListener("pointerdown", (e) => { x0 = e.clientX; dx = 0; LIVE.dragging = true; card.setPointerCapture(e.pointerId); card.style.transition = "none"; });
   card.addEventListener("pointermove", (e) => {
     if (x0 === null) return; dx = e.clientX - x0;
     card.style.transform = `translateX(${dx}px) rotate(${dx / 16}deg)`;
     card.style.setProperty("--yes", Math.max(0, Math.min(1, dx / 100))); card.style.setProperty("--no", Math.max(0, Math.min(1, -dx / 100)));
   });
   const end = () => {
-    if (x0 === null) return; x0 = null; card.style.transition = "";
+    if (x0 === null) return; x0 = null; LIVE.dragging = false; card.style.transition = "";
     if (Math.abs(dx) > 100) fling(dx > 0 ? 1 : 0);
     else { card.style.transform = ""; card.style.setProperty("--yes", 0); card.style.setProperty("--no", 0); }
   };
@@ -2213,7 +2263,7 @@ function fling(v) {
   const i = +card.dataset.i;
   if (card.dataset.done) return;
   card.dataset.done = "1";
-  couple.mine[i] = v; lastSwipe = i; saveCouple();
+  couple.mine[i] = v; lastSwipe = i; saveCouple(); schedulePush();
   card.style.setProperty(v ? "--yes" : "--no", 1);
   card.style.transform = `translateX(${v ? 130 : -130}%) rotate(${v ? 22 : -22}deg)`;
   card.style.opacity = "0";
@@ -2244,7 +2294,8 @@ function matchesHTML() {
   const c = compat(), list = matches();
   const verdict = c.pct === null ? "Swipe on a few more dishes together to get your score" : c.pct >= 85 ? "Soulmates. Same order, every time." : c.pct >= 65 ? "Very food compatible. Share everything." : c.pct >= 45 ? "Some compromise needed. Order two and share." : "Opposites attract. More food for each of you.";
   const byPlace = new Map(); list.forEach((i) => { const d = dishes[i]; if (!byPlace.has(d.place)) byPlace.set(d.place, []); byPlace.get(d.place).push(d); });
-  return `<div class="compat px"><b>${c.pct === null ? "–" : c.pct + "%"}</b>${heartsRow(c.pct)}<span>Food compatibility · ${esc(couple.me || "You")} and ${esc(couple.them)} agreed on ${c.both ? Math.round(((c.pct || 0) * c.both) / 100) : 0} of ${c.both} dishes you both swiped</span><span>${verdict}</span></div>
+  return `<div class="compat px"><b>${c.pct === null ? "–" : c.pct + "%"}</b>${heartsRow(c.pct)}<span>Food compatibility · ${esc(couple.me || "You")} and ${esc(couple.them)} agree on ${c.agree} of the ${c.both} dishes you have both swiped</span><span>${verdict}</span></div>
+    ${syncLine()}
     ${list.length ? `<p class="cp-lede"><b>${list.length}</b> ${list.length === 1 ? "dish" : "dishes"} you both want, at ${byPlace.size} ${byPlace.size === 1 ? "place" : "places"}.</p>
     <div class="mlist">${[...byPlace].map(([p, ds]) => `<div class="mplace px"><div class="mplace-head"><img class="sp s32" src="${SPR[p.main]}" alt="" width="32" height="32"><h4>${esc(p.name)}</h4><a class="maps px" href="${mapsURL(p)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(p.name)} on Google Maps">${glyphSVG("pin", 20)}</a></div><ul>${ds.map((d) => `<li class="${save.ticks[d.key] ? "ate" : ""}"><img class="sp" src="${save.ticks[d.key] ? SPRB[d.cat] : SPR[d.cat]}" alt="" width="32" height="32">${esc(d.name)}${save.ticks[d.key] ? " · eaten" : ""}</li>`).join("")}</ul></div>`).join("")}</div>`
     : `<p class="cp-lede">No dishes in common yet. Keep swiping, then swap fresh links.</p>`}`;
@@ -2301,8 +2352,9 @@ function cpAction(act, btn) {
     const name = cleanName($("#cp-name").value);
     if (!name) { $("#cp-name").focus(); $("#cp-name").placeholder = "Add your name first"; return; }
     couple.me = name;
-    if (act === "create") { couple.id = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => "abcdefghijklmnopqrstuvwxyz0123456789"[b % 36]).join(""); saveCouple(); renderDatesCard(); cpTab = "us"; renderCp(); kuroReact("A couple link? Ooh. Send it, send it!"); return; }
+    if (act === "create") { couple.id = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => "abcdefghijklmnopqrstuvwxyz0123456789"[b % 36]).join(""); saveCouple(); renderDatesCard(); cpTab = "us"; renderCp(); livePush(); kuroReact("A couple link? Ooh. Send it, send it!"); return; }
     const fresh = applyTheirs(cpPending); cpPending = null;
+    livePush(); setTimeout(livePull, 500);
     cpTab = "swipe"; renderCp();
     kuroReact(`Paired with ${couple.them}! Start swiping.`);
     if (fresh.length) setTimeout(() => matchPop(fresh), 300);
@@ -2313,6 +2365,7 @@ function cpAction(act, btn) {
     if (!p) { $("#cp-paste").value = ""; $("#cp-paste").placeholder = "That link didn’t work. Paste the whole link your date sent."; return; }
     if (!couple.me) { cpPending = p; renderCp(); return; }
     const fresh = applyTheirs(p);
+    livePush();
     cpTab = "matches"; renderCp();
     if (fresh.length) setTimeout(() => matchPop(fresh), 200); else kuroReact(`Got ${couple.them}’s picks!`);
     return;
@@ -2325,14 +2378,37 @@ function cpAction(act, btn) {
   }
   if (act === "copy") { copyText(myLink(), btn); return; }
   if (act === "yes" || act === "no") { fling(act === "yes" ? 1 : 0); return; }
-  if (act === "undo") { if (lastSwipe !== null) { delete couple.mine[lastSwipe]; lastSwipe = null; saveCouple(); renderCp(); renderDatesCard(); } return; }
+  if (act === "undo") { if (lastSwipe !== null) { delete couple.mine[lastSwipe]; lastSwipe = null; saveCouple(); schedulePush(); renderCp(); renderDatesCard(); } return; }
   if (act === "spin") { doSpin(); return; }
   if (act === "unpair-ask") { $("#cp-unpair-wrap").innerHTML = `<p class="small-note">This clears your pairing and your swipes on this phone.</p><div class="row-btns"><button class="btn ghost px" type="button" data-cp="unpair-no">Keep us</button><button class="btn px" type="button" data-cp="unpair-yes">Unpair</button></div>`; return; }
   if (act === "unpair-no") { renderCp(); return; }
-  if (act === "unpair-yes") { couple = { id: "", me: couple.me, them: "", mine: {}, theirs: null, theirAt: 0, seen: [], spin: {} }; saveCouple(); lastSwipe = null; renderDatesCard(); cpTab = "us"; renderCp(); }
+  if (act === "unpair-yes") {
+    if (API && couple.id) fetch(`${API}?id=${couple.id}&member=${MEMBER}`, { method: "DELETE" }).catch(() => {});
+    couple = { id: "", me: couple.me, them: "", mine: {}, theirs: null, theirAt: 0, seen: [], spin: {} }; saveCouple(); lastSwipe = null; renderDatesCard(); cpTab = "us"; renderCp(); }
+}
+function updateTabbar() {
+  const m = matches().length, st = stats();
+  const dn = $("#tb-dates-n"), mn = $("#tb-medals-n");
+  dn.hidden = !m; dn.textContent = m;
+  mn.hidden = !st.medals; mn.textContent = st.medals;
+  $("#tb-medals").innerHTML = `<img src="${st.medals ? medalURL(st.medals - 1) : medalURL(0, true)}" alt="" width="32" height="32" style="width:29px;height:32px">`;
+  const cur = sheet.open ? (sheetMode === "couple" ? "dates" : /medals|detail/.test(sheetMode) ? "medals" : "list") : "list";
+  $$("#tabbar [data-tb]").forEach((b) => (b.dataset.tb === cur ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")));
 }
 function coupleInit() {
   renderDatesCard();
+  liveInit();
+  $("#tb-list").innerHTML = `<img src="${SPR.plateFull}" alt="" width="32" height="32">`;
+  $("#tb-dates").innerHTML = `<img class="h" src="${HEART}" alt="" width="27" height="24">`;
+  updateTabbar();
+  $("#tabbar").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-tb]"); if (!b) return;
+    if (b.dataset.tb === "list") { if (sheet.open) closeDialog(sheet); $("#main").scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" }); }
+    else if (b.dataset.tb === "dates") openCouple();
+    else openMedals(false);
+    setTimeout(updateTabbar, 50);
+  });
+  sheet.addEventListener("close", () => setTimeout(updateTabbar, 0));
   $("#dates-open").addEventListener("click", () => openCouple());
   $("#sheet-body").addEventListener("click", (e) => {
     if (sheetMode !== "couple") return;
@@ -2352,6 +2428,80 @@ function handleIncoming() {
   if (couple.me && couple.id === p.id && couple.them) { const fresh = applyTheirs(p); openCouple("matches"); if (fresh.length) setTimeout(() => matchPop(fresh), 400); return; }
   if (couple.me) { const fresh = applyTheirs(p); openCouple("swipe"); if (fresh.length) setTimeout(() => matchPop(fresh), 400); return; }
   cpPending = p; openCouple("us");
+}
+
+/* ---------- Live sync (Vercel site only; claude.ai falls back to links) ---------- */
+const API = /(^|\.)vercel\.app$/.test(location.hostname) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "/api/couple" : "";
+const MEMBER = (() => { let m = store.get("hfq-member"); if (typeof m !== "string" || !/^[a-z0-9]{10}$/.test(m)) { m = Array.from(crypto.getRandomValues(new Uint8Array(10)), (b) => "abcdefghijklmnopqrstuvwxyz0123456789"[b % 36]).join(""); store.set("hfq-member", m); } return m; })();
+const LIVE = { ok: null, at: 0, pulling: false, pushing: false, dirty: false, last: 0, pushTimer: 0, dragging: false };
+function decodeMaps(s, l) {
+  const sw = unb64u(s || ""), lk = unb64u(l || ""), map = {};
+  for (let i = 0; i < dishes.length; i++) if (sw[i >> 3] & (1 << (i & 7))) map[i] = lk[i >> 3] & (1 << (i & 7)) ? 1 : 0;
+  return map;
+}
+function schedulePush() { if (!API || !couple.id) return; clearTimeout(LIVE.pushTimer); LIVE.pushTimer = setTimeout(livePush, 450); }
+async function livePush() {
+  if (!API || !couple.id) return;
+  if (LIVE.pushing) { LIVE.dirty = true; return; }
+  LIVE.pushing = true;
+  try {
+    const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: couple.id, member: MEMBER, name: couple.me || "", s: bitsOf(couple.mine), l: bitsOf(couple.mine, 1), n: dishes.length }) });
+    if (r.status === 503 || r.status === 404) LIVE.ok = false; else if (r.ok) LIVE.ok = true;
+  } catch {} finally {
+    LIVE.pushing = false; renderLiveBits();
+    if (LIVE.dirty) { LIVE.dirty = false; livePush(); }
+  }
+}
+async function livePull() {
+  if (!API || !couple.id || document.hidden || LIVE.pulling || LIVE.ok === false) return;
+  LIVE.pulling = true; LIVE.last = Date.now();
+  try {
+    const r = await fetch(`${API}?id=${couple.id}`, { cache: "no-store" });
+    if (r.status === 503 || r.status === 404) { LIVE.ok = false; return; }
+    if (!r.ok) return;
+    const j = await r.json(); LIVE.ok = true; LIVE.at = Date.now();
+    const others = (Array.isArray(j.members) ? j.members : []).filter((m) => m && m.member !== MEMBER && +m.n === dishes.length);
+    if (!others.length) return;
+    const mine = (couple.me || "").toLowerCase();
+    const p = others.find((m) => String(m.name || "").toLowerCase() !== mine) || others[0];
+    const at = +p.updated_at || 0;
+    if (couple.theirs && at <= couple.theirAt && cleanName(p.name) === couple.them) return;
+    applyLive(cleanName(p.name) || couple.them || "Your date", decodeMaps(p.swiped, p.liked), at);
+  } catch {} finally { LIVE.pulling = false; renderLiveBits(); }
+}
+function applyLive(name, map, at) {
+  const before = new Set(matches()), firstTime = !couple.them;
+  couple.them = name; couple.theirs = map; couple.theirAt = at;
+  const fresh = matches().filter((i) => !before.has(i) && !couple.seen.includes(i));
+  couple.seen = [...new Set([...couple.seen, ...fresh])];
+  saveCouple(); renderDatesCard();
+  const open = sheet.open && sheetMode === "couple";
+  if (open && !(cpTab === "swipe" && LIVE.dragging)) renderCp();
+  if (firstTime) kuroReact(`${name} joined your Food Date! You’re synced now.`);
+  if (fresh.length) { if (open) matchPop(fresh); else kuroReact(`New match with ${name}: ${dishes[fresh[0]].name}!`); }
+}
+function ago(t) { const s = Math.max(0, Math.round((Date.now() - t) / 1000)); return s < 5 ? "just now" : s < 60 ? `${s}s ago` : s < 3600 ? `${Math.round(s / 60)} min ago` : when(t); }
+function syncLine() {
+  let txt, live = false;
+  if (!couple.id) return "";
+  if (!API) txt = "Live sync works on minnies-food-choices.vercel.app. Here, swap links to update.";
+  else if (LIVE.ok === false) txt = "Live sync isn’t available right now. Swap links to update.";
+  else if (LIVE.ok === null) txt = "Connecting live sync…";
+  else if (!couple.them) { live = true; txt = "Live sync on · waiting for your date to open your link"; }
+  else { live = true; txt = `Live sync on · ${couple.them}’s picks updated ${ago(couple.theirAt)}`; }
+  return `<p class="small-note sync-line${live ? " live" : ""}"><span class="live-dot" aria-hidden="true"></span>${esc(txt)}</p>`;
+}
+function renderLiveBits() { $$(".sync-line").forEach((el) => (el.outerHTML = syncLine())); }
+function liveInit() {
+  if (!API) return;
+  if (couple.id) { livePush(); setTimeout(livePull, 600); }
+  setInterval(() => {
+    if (!couple.id || document.hidden) return;
+    const fast = sheet.open && sheetMode === "couple";
+    if (Date.now() - LIVE.last >= (fast ? 2500 : 12000)) livePull();
+    if (fast) renderLiveBits();
+  }, 1000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && couple.id) { LIVE.last = 0; livePull(); } });
 }
 
 /* ---------- Wiring ---------- */
@@ -2377,7 +2527,6 @@ function wire() {
   });
   const pokeKuro = () => { SFX.rate(); kuroHop(); kuroSay(pickLine(IDLE_LINES)); };
   $("#kuro-bob").addEventListener("click", pokeKuro);
-  $("#kuro-bob").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pokeKuro(); } });
   window.addEventListener("resize", () => { const b = kuroBounds(); KURO.x = Math.min(Math.max(KURO.x, b.x0), b.x1); KURO.y = Math.min(Math.max(KURO.y, b.y0), b.y1); if (KURO.state === "walk") kuroNewTarget(); });
   document.addEventListener("visibilitychange", () => { if (!KURO.started || !kuroOn()) return; if (document.hidden) cancelAnimationFrame(KURO.raf); else { KURO.last = 0; KURO.raf = requestAnimationFrame(kuroLoop); } });
   $("#of-places").textContent = "/" + places.length; $("#of-dishes").textContent = "/" + dishes.length; $("#of-medals").textContent = "/" + MEDAL_TOTAL;
