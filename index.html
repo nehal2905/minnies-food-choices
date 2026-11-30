@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="/"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Minnie&#39;s 290 must-eat Hyderabad dishes. Tick what you eat, earn medals, and go on Food Dates as a couple."><meta property="og:title" content="You&#39;re invited on a Food Date"><meta property="og:description" content="Swipe Minnie&#39;s Hyderabad list together, match on dishes, and let fate pick your date spot."><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#cdb6ff"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Minnie's Food Choices</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="/"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Minnie&#39;s 290 must-eat Hyderabad dishes. Veg, non-veg, gym and cheat-day modes, medals, and Food Dates for couples."><meta property="og:title" content="You&#39;re invited on a Food Date"><meta property="og:description" content="Swipe Minnie&#39;s Hyderabad list together, match on dishes, and let fate pick your date spot."><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#cdb6ff"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Minnie's Food Choices</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap">
 <style>
@@ -193,13 +193,41 @@ h1,h2,h3{text-wrap:balance}
 .field{--c:3px;width:100%;min-height:48px;padding:0 12px;border:0;background:var(--surface-2);color:var(--ink);font:500 17px/1 var(--f-text);box-shadow:inset 0 0 0 2px var(--box-edge)}
 .field:focus{outline:none;box-shadow:inset 0 0 0 2px var(--focus)}
 textarea.field{min-height:72px;padding:10px 12px;font:500 16px/1.4 var(--f-text);resize:vertical}
-.ticket{--c:6px;position:relative;display:grid;justify-items:center;gap:6px;padding:16px 14px 14px;text-align:center;color:#fff;
-  background:linear-gradient(150deg,#2d2340,#5b2d7a 60%,#b0186a);box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
-.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:14px;height:14px;margin-top:-7px;background:var(--surface)}
-.ticket::before{left:-7px}.ticket::after{right:-7px}
-.pairbox .ticket-k{font:700 11px/1.2 var(--f-text);letter-spacing:.12em;text-transform:uppercase;color:#ffb8dc}
-.pairbox .ticket-code{font:700 clamp(24px,7.4vw,32px)/1.1 var(--f-pixel);letter-spacing:.02em;color:#fff;text-shadow:2px 2px 0 #1a1222}
-.pairbox .ticket-link{width:100%;padding-top:9px;border-top:2px dashed rgba(255,255,255,.3);font:600 13px/1.35 var(--f-text);color:#f3eaff;word-break:break-all;user-select:all}
+.ticket{--c:6px;position:relative;display:grid;justify-items:center;gap:8px;padding:18px 16px 16px;text-align:center;color:#1a1222;
+  background:linear-gradient(160deg,#ffd0e8,#ff8fc8);box-shadow:inset 0 0 0 3px #1a1222,inset 0 -7px 0 rgba(26,18,34,.25)}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:16px;height:16px;margin-top:-8px;background:var(--surface);box-shadow:inset 0 0 0 3px #1a1222}
+.ticket::before{left:-8px}.ticket::after{right:-8px}
+.pairbox .ticket-k{font:800 12px/1.2 var(--f-text);letter-spacing:.12em;text-transform:uppercase;color:#5b1640}
+.pairbox .ticket-code{font:700 clamp(26px,8vw,34px)/1.1 var(--f-pixel);letter-spacing:.02em;color:#1a1222;text-shadow:2px 2px 0 #fff}
+.pairbox .ticket-link{width:100%;padding-top:10px;border-top:3px dashed rgba(26,18,34,.45);font:700 14px/1.4 var(--f-text);color:#1a1222;word-break:break-all;user-select:all}
+.pairbox p{color:var(--ink)}
+.pairbox h3{color:var(--ink)}
+.sync-line,.small-note{color:var(--ink-2)}
+
+/* ---------- Eating modes ---------- */
+.modes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px}
+.mode{--c:3px;display:grid;justify-items:center;align-content:center;gap:5px;min-height:62px;padding:8px 4px 7px;background:var(--surface);color:var(--ink);font:700 12px/1.1 var(--f-text);text-align:center;box-shadow:inset 0 -3px 0 var(--lip);touch-action:manipulation}
+.mode .sp{width:24px;height:24px}
+.mode[aria-pressed="true"]{background:#1a1222;color:#fff;box-shadow:inset 0 -3px 0 #ff5ca8}
+.mode.m-veg[aria-pressed="true"]{background:#0f7a3d;box-shadow:inset 0 -3px 0 #7be3a5}
+.mode.m-nonveg[aria-pressed="true"]{background:#8a1f1f;box-shadow:inset 0 -3px 0 #ff9a8a}
+.mode.m-gym[aria-pressed="true"]{background:#5b2dbf;box-shadow:inset 0 -3px 0 #c4b1ff}
+.mode.m-cheat[aria-pressed="true"]{background:#ff5ca8;color:#1a1222;box-shadow:inset 0 -3px 0 #b0186a}
+.mode-note{--c:3px;display:flex;align-items:flex-start;gap:8px;margin-top:8px;padding:10px 12px;background:var(--surface);color:var(--ink);font:500 14px/1.4 var(--f-text)}
+.mode-note .glyph{margin-top:2px;color:var(--mint-ink)}
+.diet{display:inline-block;flex:none;width:14px;height:14px;margin-right:7px;vertical-align:-1px;background:#fff;box-shadow:inset 0 0 0 2px var(--dc);position:relative}
+.diet::after{content:"";position:absolute;left:3px;top:3px;width:8px;height:8px;background:var(--dc)}
+.diet.veg{--dc:#0f8a43}.diet.veg::after{border-radius:50%}
+.diet.nonveg{--dc:#a3302a}.diet.nonveg::after{left:2px;top:3px;width:10px;height:8px;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.diet.both{--dc:#6b5b7b;background:linear-gradient(135deg,#d9f5e3 50%,#ffe0dc 50%)}
+.diet.both::after{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#0f8a43 50%,#a3302a 50%)}
+.diet.big{width:20px;height:20px;margin:0}
+.diet.big::after{left:5px;top:5px;width:10px;height:10px}
+.diet.nonveg.big::after{left:3px;top:4px;width:14px;height:11px}
+.gym-tag{--c:2px;display:inline-flex;align-items:center;gap:4px;margin-right:8px;padding:3px 6px 2px;vertical-align:1px;font:800 10px/1 var(--f-text);letter-spacing:.06em;text-transform:uppercase}
+.gym-tag.lean{background:var(--mint-soft);color:var(--mint-ink)}
+.gym-tag.bulk{background:var(--saffron-soft);color:var(--saffron-ink)}
+@media (max-width:420px){.mode{font-size:11px;min-height:58px}.modes{gap:4px}}
 .field-msg{min-height:0;color:var(--tomato);font:600 13px/1.35 var(--f-text)}
 .field-msg:empty{display:none}
 .linkbox{--c:3px;padding:10px 12px;background:var(--surface-2);font:500 13px/1.4 var(--f-text);color:var(--ink-2);word-break:break-all;user-select:all}
@@ -617,6 +645,8 @@ dialog{border:0;padding:0;color:var(--ink);background:transparent;max-width:100%
       </div>
       <button class="toggle px" id="hide-eaten" type="button" aria-pressed="false"><span id="eye-ico"></span>Hide eaten</button>
     </div>
+    <div class="modes" id="modes" role="group" aria-label="Eating mode"></div>
+    <p class="mode-note px" id="mode-note" hidden></p>
     <div class="chips" id="chips" role="group" aria-label="Filter by craving"></div>
     <div class="list" id="list"></div>
     <p class="foot">Every dish here is one of Minnie’s picks, which makes this the most trustworthy food list in Hyderabad. Each person who opens the page keeps their own ticks. Map links run a Google Maps search for the place.</p>
@@ -1260,6 +1290,20 @@ function kuromiGrid(pose) {
   else p.px(11, 15, E).px(12, 15, E);
   return outline(p.g);
 }
+GLYPH.dumbbell = [
+  "............",
+  "............",
+  ".XX......XX.",
+  ".XX......XX.",
+  "XXX......XXX",
+  "XXXXXXXXXXXX",
+  "XXXXXXXXXXXX",
+  "XXX......XXX",
+  ".XX......XX.",
+  ".XX......XX.",
+  "............",
+  "............",
+];
 
 
 const RAW = [["4 Seasons",[["Patthar ka Gosht","kebab"]]],["7 Sisters",[["Jhol Momos","momo"],["Ramen","asian"],["Chicken Steamed Momos","momo"],["Chilli Prawn Fried Momos","momo"],["Prawns Tempura","seafood"],["Thai Coconut Shrimp","seafood"]]],["45th Avenue",[["Caesar Salad","veg"],["Loaded Nachos","taco"],["Pineapple Fried Rice","asian"],["Toffee Caramel Gelato","icecream"],["Spicy Salmon Roll Sushi","sushi"],["Prawns Tempura","seafood"]]],["Aama’s",[["Apple Pie","dessert"],["Grape Cloud Cake","dessert"]]],["Aaromale",[["Spinach Dip and Chips","fries"],["Vanilla Milkshake","drinks"],["Korean Fried Cauliflower","veg"]]],["Abidis",[["Haleem","haleem"],["Mutton Marag","haleem"],["Chicken Tikka","kebab"]]],["Akan",[["Malai Chicken Tikka","kebab"]]],["Al Taza",[["Chicken Shawarma","kebab"]]],["Alehouse",[["Lasagna","pizza"]]],["Am Aha",[["Military Canteen Mutton Biryani","biryani"]]],["Ankapur Village Kitchen",[["Japanese Cheesecake","dessert"],["Clay Pot Biryanis","biryani"]]],["Antera",[["Coriander Chicken","chicken"],["Chittimutyala Royyala Pulao","biryani"],["Raju Gari Kodi Pulao","biryani"]]],["Anthm",[["Chocolate Caramel Milk Cake","dessert"],["Tequila Prawns","seafood"],["Crab Sushi","sushi"],["Malai Chicken Tikka","kebab"]]],["Ariko",[["Gelato","icecream"]]],["Asie",[["Chicken Katsu Curry","asian"]]],["Axone",[["Naga Chilli Pork","pork"]]],["Baan Pad Thai",[["Pad Thai","asian"],["Veg Spring Rolls","veg"],["Pad Kra Pao with Crispy Pork Belly","pork"],["Spicy Pork Sausage","pork"],["Cinnamon Pork Belly Curry","pork"],["Pork Satay","pork"]]],["Babylon",[["Baileys Cheesecake","dessert"]]],["Bade Miya",[["Mutton Seekh Kebab","kebab"]]],["Bakelore",[["Chicken 65 Bun","burger"]]],["Behrouz",[["Haleem","haleem"]]],["Bengaluru Bhavan",[["Onion Dosa","tiffin"]]],["Betwen Us",[["Vanilla Cream Cold Brew","coffee"],["Loaded Nachos","taco"],["Chicken Stroganoff","haleem"]]],["Big Star",[["Hindustani Iced Coffee","coffee"]]],["Biryani Souq",[["Haleem","haleem"]]],["Broadway",[["Galouti Kebab","kebab"],["Puff Pastry Pizza","pizza"]]],["Brooklyn Creamery",[["Healthy Ice Cream","icecream"]]],["Burgrill",[["Fully Loaded Chicken Fries","fries"],["Butter Chicken Burger","burger"]]],["Burma Burma",[["Boba Tea","drinks"]]],["Butterfly High",[["Mutton Dalcha with Paratha","haleem"]]],["Cafe Ritazza",[["Pesto Panini Sandwich","burger"]]],["California Burrito",[["Habanero Chicken Burrito","taco"],["Churros","dessert"],["Snachoes","taco"]]],["Chaud",[["Boba Tea","drinks"]]],["Chichas",[["Haleem","haleem"]]],["Chili’s",[["Wings","chicken"],["Mozzarella Sticks","fries"],["Mashed Potatoes","fries"],["Avocado Rolls","fries"],["Cherry Coke","drinks"]]],["China Bistro",[["Lotus Stem","veg"]]],["Chirp",[["Pork Belly","pork"]]],["Chitoor Naidu",[["Fried Rice with Chilli Chicken","asian"],["Mutton Paya with Idiyappam","haleem"]]],["Chung Hua",[["Chicken Drumsticks","chicken"],["Chicken Pakoda","chicken"],["Basket Noodles","asian"]]],["Churrolto",[["Buttermilk Fried Chicken","chicken"],["Jamaican Jerk Chicken","chicken"],["Churros","dessert"],["Churro Pops","dessert"]]],["Conçu",[["Strawberry Choux Bon Cake","dessert"],["Brownie Sandwich","dessert"]]],["Cream Stone",[["Willy Wonka","icecream"],["Red Velvet","icecream"]]],["Daak",[["Beer Butter Latte","coffee"]]],["Dokii Dokii",[["Shake Salmon Pizza","pizza"]]],["Dosa Exc",[["Dosa Birria Tacos (Chicken)","taco"],["Boneless Mutton Dosa Frame","tiffin"]]],["Echoes",[["Milkshakes","drinks"],["Blueberry Milkshake","drinks"],["Himalayan Chicken Kothey Momo with Chilli Jam","momo"],["Rock n Roll Sushi","sushi"]]],["Eskimos",[["Gelato","icecream"]]],["Firefly",[["Chilli Paneer or Chicken","chicken"]]],["Fisherman’s Wharf",[["Devil Shrimp","seafood"],["Apple Pie","dessert"]]],["FNCC",[["Mutton Kheema Biryani","biryani"],["Black Forest (Kwality)","dessert"]]],["Foo",[["Sushi","sushi"]]],["Funnel Hill Creamery",[["Cheesecake","dessert"]]],["Fussy Cat (Oxymoron)",[["Tonkatsu Ramen","asian"]]],["Gabru Di Chaap",[["Malai Chaap","veg"]]],["German Doner Kebab",[["Classic Doner Kebab","kebab"]]],["Globe Grub",[["Buffet","buffet"]]],["Goguryeo",[["Jjajangmyeon","asian"]]],["Gourmet Baklava",[["Caramel Milk Cake","dessert"],["Kunafa","dessert"]]],["Habitat Cafe",[["Rock Shrimp","seafood"],["Coffee Daiquiri (Virgin)","coffee"]]],["Haka",[["Chicken Noodles","asian"],["Chicken Lollipop","chicken"]]],["Hanok",[["Ramen","asian"],["Crispy Chicken Kimbap","sushi"],["Chicken Fried Mandu","momo"]]],["Hard Rock Cafe",[["South of the Border Cottage Cheese Bowl","taco"],["Brownie Sundae","icecream"],["Tuscano Chicken with Mashed Potatoes","kebab"],["Twisted Mac and Cheese","pizza"]]],["Harley’s",[["Russian Medovik","dessert"],["Macarons","dessert"]]],["Hibacci",[["Khow Suey","asian"]]],["Hole in the Wall",[["Mashed Potatoes","fries"]]],["Iguru",[["Afghani Chicken Biryani","biryani"]]],["Ironhill Cafe",[["Chicken 65","chicken"]]],["Jamie Oliver’s Pizza",[["Chicken Parm","pizza"],["Kickin’ Chicken Wings","chicken"],["Creamy Lemonade","drinks"],["Spaghetti with Meatballs","pizza"],["French Fries","fries"]]],["Jolly Bros & Co",[["Butter Chicken","haleem"],["Mutton Nehari","haleem"],["Pallonji’s Soda","drinks"],["Mutton Ghee Roast","haleem"]]],["Kami",[["Milk Chocolate Stuffed Pancakes with Hot Chocolate Dip","dessert"],["Spicy Bhoot Jolokia Arrabbiata Pasta","pizza"],["Tandoori Chicken Quesadillas","taco"]]],["Katha",[["Mutton Biryani Sando","burger"],["Strawberry Hojicha","coffee"],["Chicken Curry Sando","burger"],["Thai Lime Mango Chicken Sando","burger"],["Mango Cheesecake Croissant","dessert"],["Mom’s Chicken Curry Sando","burger"],["Karampodi Popcorn Chicken","chicken"]]],["Kebapci",[["San Sebastian Cheesecake","dessert"],["Shish Kunafa","dessert"],["Izmir Kofta","kebab"],["Chicken Tikka","kebab"],["Sultana Adana Kebap","kebab"],["Gazia Adana Kebap","kebab"],["Adana Kebap","kebab"],["Hatay Kofte","kebab"]]],["Kisscoff",[["Mashed Potatoes","fries"],["Classic Iced Matcha","coffee"]]],["Kokokai",[["Sushi","sushi"],["Non-Veg Sushi House","sushi"]]],["Kritaa Nagar",[["Haleem","haleem"],["Chicken Sufiyana Kebab","kebab"]]],["Kumbhakk",[["Dosa with Thalaiva Chicken Fry","tiffin"],["Peri Peri French Fries","fries"],["Bagara Rice with Thalaiva Chicken Fry","biryani"]]],["La Pino’z",[["7 Cheese Pizza","pizza"]]],["Le Vantage",[["Hot Chocolate","coffee"]]],["Luno",[["Chilli Basil Fish","seafood"]]],["M3 Mandi",[["Mutton Juicy Mandi","biryani"],["Veg Manchurian","veg"]]],["Magnolia",[["S’mores Cake Slice","dessert"]]],["Maharaja Chaat",[["Pani Puri","tiffin"]]],["Makau",[["Chicken Chips","chicken"]]],["Manam",[["Chocolate Covered Strawberries","dessert"]]],["Marhaba",[["Grilled Chicken","kebab"]]],["Masqati",[["Ice Cream","icecream"]]],["Masterpiece",[["Buffet","buffet"]]],["Mexarosa",[["Birria Tacos","taco"],["Chips and Guac","taco"],["Crispy Prawn Tacos","taco"],["Molten Lava Cookie","dessert"],["Churros","dessert"],["Hot Halloumi Sandwich","burger"]]],["Milano",[["Gelato","icecream"],["Flower Shaped Ice Cream","icecream"]]],["Monastery",[["Pesto Pasta","pizza"]]],["Mooyah",[["Mashed Potatoes","fries"],["Mozzarella Sticks","fries"]]],["Mountain Bakery",[["Chicken Sandwich","burger"]]],["Nanis",[["Butter Schezwan Dosa","tiffin"]]],["Nanking",[["Chicken Drumsticks","chicken"]]],["Nannayyas",[["Aamras Poori","tiffin"],["Dal Rice with Potato Fry","tiffin"]]],["Narumi",[["Truffle and Edamame Fried Rice","asian"]]],["Nayaab",[["Mutton Paya","haleem"]]],["Nitro Grill",[["Mutton Chops","kebab"],["Steak","kebab"]]],["Nove",[["Braised Lamb","kebab"]]],["One Drive In",[["Prawns Pulao","biryani"]]],["One8",[["Green Thai Curry","asian"]]],["Onu",[["Himalayan Chicken Dumplings","momo"]]],["Organic Creamery",[["Chocolate Covered Strawberries","dessert"],["Death by Chocolate","icecream"],["Hi-Tech City Gentleman","icecream"]]],["Osaka",[["Creamy Truffle Chicken Dumplings","momo"],["Blue Pea Fried Rice","asian"]]],["Palamuru Grill",[["Haleem","haleem"]]],["Panchakattu Dosa",[["Ghee Karam Dosa","tiffin"],["Nannari","drinks"]]],["Peshawar",[["Chicken 65","chicken"]]],["Pista House",[["Nalli Gosht Biryani","biryani"],["Chicken Juicy Mandi","biryani"],["Apollo Fish","seafood"]]],["Pista House Bakery",[["Chicken Sandwich","burger"]]],["Pizza Den",[["Sundaes","icecream"]]],["Polar Bear",[["Mocha Sundae","icecream"],["Blueberry Sundae","icecream"]]],["Prezmo",[["4 Cheese Pizza","pizza"],["Rock Shrimp","seafood"]]],["PS Cheese",[["Mac and Cheese","pizza"],["Spaghetti Bolognese with Open Burrata","pizza"],["Cranberry Coffee","coffee"],["Banana Bread","dessert"],["Mozzarella Sticks","fries"]]],["Qmart",[["Japanese Cheesecake","dessert"]]],["Ra:tio",[["Coconut Matcha","coffee"]]],["Roast CCX",[["French Fries","fries"],["Boba Tea","drinks"],["Lasagna","pizza"],["Kheema Pav","burger"]]],["Roastery",[["Cranberry Coffee","coffee"],["Paprika Cheese Balls","fries"]]],["Sabha",[["Chicken Sandwich","burger"],["Egg Salad Croissant Sandwich","burger"]]],["Scuzi",[["Home Run Burger","burger"]]],["Secunderabad Club",[["Pizza","pizza"],["Black Forest (Kwality)","dessert"]]],["Sesame",[["Corn Dogs","fries"],["Boba Tea","drinks"]]],["Sha Sha Shaandar Shawarma",[["Chicken Shawarma with Khuboos","kebab"]]],["Shadab",[["Patthar ka Gosht","kebab"],["Mutton Biryani","biryani"],["Mutton Marag","haleem"]]],["Smoke Shack",[["Buffalo Chicken and Ranch Loaded Fries","fries"]]],["Socio",[["Matcha","coffee"]]],["Special 9",[["Mutton Chops","kebab"],["Mutton Shikampuri","kebab"],["Mutton Marag","haleem"],["Haleem","haleem"],["Mutton Dum Biryani","biryani"]]],["Taaza Tiffins",[["Masala Dosa","tiffin"],["Idly","tiffin"]]],["Taco Bell",[["Crunchwrap","taco"]]],["Tai Tai Creamery",[["Fish Cone Ice Cream","icecream"]]],["Taro",[["Mochi with Ice Cream","icecream"]]],["Tasca",[["Haleem Shots","haleem"],["Shibuya Toast","dessert"],["Chocolate Fondue","dessert"],["Curried Chicken Wings","chicken"]]],["Telangana Contractors Club",[["Mutton Curry","haleem"],["Mutton Do Pyaza","haleem"],["Black Forest (Kwality)","dessert"]]],["Telangana Spice Kitchen",[["Mutton Kheema","haleem"],["Mutton Dalcha","haleem"]]],["The Big Cup Theory",[["TBCT Creamy Mutton Marag","haleem"],["Thai Green Curry","asian"]]],["Theory",[["Vietnamese Iced Coffee","coffee"]]],["Third Wave Coffee",[["Cinnamon Roll","dessert"]]],["Tiger Lily Bistro",[["S’mores Dip","dessert"]]],["Tipsy Topsy",[["Chicken Fried Rice","asian"]]],["True Black",[["Matcha","coffee"]]],["Turquoise (Le Méridien)",[["Buffet","buffet"]]],["Ulavacharu",[["Raju Gari Kodi Pulao","biryani"]]],["Urban China",[["Buffet","buffet"]]],["Usha Mulpuri’s Kitchen",[["Cooker Pulaos","biryani"],["Malai Broccoli","veg"]]],["Vasista Srilakshmi",[["Chicken Kebabs","kebab"],["Sambar Rice","tiffin"]]],["West Inn",[["Buffet","buffet"]]],["Wild Goat",[["Water Chestnut","veg"],["Creamy Coriander Chicken","chicken"]]],["Youmee",[["Ramen","asian"],["Honey Chilli Chicken","chicken"]]],["Yum Yum Tree",[["Russian Honey Cake","dessert"]]],["Yummy Bee",[["Matcha","coffee"],["Goan Shrimp Rice Bowl","seafood"],["Lasagna","pizza"],["Thai Green Curry","asian"],["Blueberry Cheesecake","dessert"],["Mango Cheesecake","dessert"],["Pesto Chicken Pasta","pizza"],["Jacket Potato","fries"],["Peri Peri Chicken Sandwich","burger"]]]];
@@ -1330,6 +1374,28 @@ const places = RAW.map(([name, list]) => {
   return p;
 });
 const dishes = places.flatMap((p) => p.dishes);
+
+/* ---------- Eating modes: veg / non-veg / gym / cheat day ---------- */
+const NONVEG_CATS = new Set(["biryani", "haleem", "kebab", "chicken", "seafood", "pork", "momo", "sushi"]);
+const MIXED_CATS = new Set(["taco", "burger", "asian", "buffet"]);
+const NONVEG_RE = /chicken|mutton|lamb|pork|steak|fish|prawn|shrimp|crab|salmon|\begg\b|kebab|kebap|kofta|kofte|kheema|haleem|marag|paya|nehari|shawarma|doner|gosht|meatball|bolognese|sausage|satay|wings|lollipop|katsu|tonkatsu|stroganoff|royyala|kodi|galouti|shikampuri|seekh|tikka|biryani|mandi|apollo|parm\b|birria|non-veg|chops|dalcha|ghee roast|do pyaza|ramen|rock n roll/i;
+const VEG_NAMES = new Set(["Truffle and Edamame Fried Rice", "Hot Halloumi Sandwich", "Pesto Panini Sandwich", "Chips and Guac", "South of the Border Cottage Cheese Bowl", "Mac and Cheese", "4 Cheese Pizza", "7 Cheese Pizza", "Pesto Pasta", "Spicy Bhoot Jolokia Arrabbiata Pasta", "Jacket Potato", "Fish Cone Ice Cream"]);
+const BOTH_NAMES = new Set(["Chilli Paneer or Chicken", "Buffet", "Sushi", "Jhol Momos", "Pizza", "Puff Pastry Pizza", "Lasagna", "Twisted Mac and Cheese", "Cooker Pulaos", "Clay Pot Biryanis", "Caesar Salad", "Corn Dogs", "Home Run Burger", "Loaded Nachos", "Crunchwrap", "Snachoes", "Jjajangmyeon", "Pad Thai", "Khow Suey", "Thai Green Curry", "Green Thai Curry", "Pineapple Fried Rice", "Blue Pea Fried Rice", "Basket Noodles"]);
+const LEAN_RE = /tikka|kebab|kebap|kofta|kofte|grilled|steak|chops|patthar|satay|braised lamb|jerk|tuscano|steamed momos|chilli basil fish|tequila prawns|goan shrimp|sushi|malai chaap|cottage cheese bowl|malai broccoli|caesar salad/i;
+const NOT_LEAN_RE = /galouti|doner|shawarma|shikampuri|fried|tempura|pizza|crispy/i;
+const BULK_RE = /haleem|marag|paya|nehari|dalcha|mandi|nalli gosht biryani|mutton dum biryani|kheema(?! pav)/i;
+const CHEAT_CATS = new Set(["dessert", "icecream", "fries", "burger", "pizza", "taco", "chicken"]);
+const CHEAT_RE = /cheese|loaded|fried|butter|cream|chocolate|nachos|churro|milkshake|shake|boba|sundae|fondue|kunafa|lava|65|lollipop|tempura|pakoda|corn dog/i;
+dishes.forEach((d) => {
+  d.diet = BOTH_NAMES.has(d.name) ? "both" : VEG_NAMES.has(d.name) ? "veg" : NONVEG_RE.test(d.name) ? "nonveg" : NONVEG_CATS.has(d.cat) ? "nonveg" : MIXED_CATS.has(d.cat) ? "both" : "veg";
+  d.gym = BULK_RE.test(d.name) ? "bulk" : LEAN_RE.test(d.name) && !NOT_LEAN_RE.test(d.name) ? "lean" : "";
+  d.cheat = !d.gym && (CHEAT_CATS.has(d.cat) || CHEAT_RE.test(d.name));
+});
+const MODES = [
+  ["all", "Everything"], ["veg", "Veg"], ["nonveg", "Non-veg"], ["gym", "Gym"], ["cheat", "Cheat day"],
+];
+const modeOk = (d, m = ui.mode) => m === "veg" ? d.diet !== "nonveg" : m === "nonveg" ? d.diet !== "veg" : m === "gym" ? !!d.gym : m === "cheat" ? d.cheat : true;
+const dietTag = (d) => `<i class="diet ${d.diet}" role="img" aria-label="${d.diet === "veg" ? "Veg" : d.diet === "nonveg" ? "Non-veg" : "Veg and non-veg options"}"></i>`;
 const byKey = new Map(dishes.map((d) => [d.key, d]));
 const placeById = new Map(places.map((p) => [p.id, p]));
 const MEDAL_TOTAL = Math.min(MEDALS.length, Math.floor(places.length / 3));
@@ -1370,7 +1436,7 @@ function sanitize(o) {
 }
 let save = sanitize(store.get(SAVE_KEY));
 const prefs = Object.assign({ sound: true }, store.get(PREF_KEY) || {});
-const ui = { view: "places", q: "", cat: "all", hideEaten: false };
+const ui = { view: "places", q: "", cat: "all", hideEaten: false, mode: MODES.some((m) => m[0] === prefs.mode) ? prefs.mode : "all" };
 
 function stats() {
   const first = new Map(); let eaten = 0;
@@ -1493,8 +1559,9 @@ function verdictButton(d) {
 }
 function dishRow(d, ctx) {
   const t = save.ticks[d.key];
-  const sub = t ? (ctx === "c" ? `${d.place.name} · eaten ${when(t)}` : `Eaten ${when(t)}`) : ctx === "c" ? d.place.name : "";
-  return `<li class="dish px${t ? " eaten" : ""}" data-key="${d.key}" data-ctx="${ctx}"><button class="tick" type="button" aria-pressed="${t ? "true" : "false"}"><span class="box px" aria-hidden="true">${glyphSVG("check", 16)}</span><span class="spw"><img class="sp s32" src="${t ? SPRB[d.cat] : SPR[d.cat]}" width="32" height="32" alt=""></span><span class="dish-text"><span class="dish-name">${esc(d.name)}</span>${sub ? `<span class="dish-sub">${esc(sub)}</span>` : ""}</span></button>${t ? verdictButton(d) : ""}</li>`;
+  let sub = t ? (ctx === "c" ? `${d.place.name} · eaten ${when(t)}` : `Eaten ${when(t)}`) : ctx === "c" ? d.place.name : "";
+  const gym = ui.mode === "gym" && d.gym ? `<span class="gym-tag ${d.gym} px">${glyphSVG("dumbbell", 12)}${d.gym === "lean" ? "Lean protein" : "Bulk protein"}</span>` : "";
+  return `<li class="dish px${t ? " eaten" : ""}" data-key="${d.key}" data-ctx="${ctx}"><button class="tick" type="button" aria-pressed="${t ? "true" : "false"}"><span class="box px" aria-hidden="true">${glyphSVG("check", 16)}</span><span class="spw"><img class="sp s32" src="${t ? SPRB[d.cat] : SPR[d.cat]}" width="32" height="32" alt=""></span><span class="dish-text"><span class="dish-name">${dietTag(d)}${esc(d.name)}</span>${sub || gym ? `<span class="dish-sub">${gym}${esc(sub)}</span>` : ""}</span></button>${t ? verdictButton(d) : ""}</li>`;
 }
 function placeCard(p, ds) {
   return `<article class="place px ${placeState(p)}" id="place-${p.id}"><header class="place-head"><img class="sp s48" src="${SPR[p.main]}" width="48" height="48" alt=""><div style="min-width:0"><h3 class="place-name">${esc(p.name)}</h3><p class="place-meta" id="pm-${p.id}">${placeMeta(p)}</p></div><a class="maps px" href="${mapsURL(p)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(p.name)} on Google Maps">${glyphSVG("pin", 20)}</a></header><ul class="dishes">${ds.map((d) => dishRow(d, "p")).join("")}</ul></article>`;
@@ -1508,9 +1575,11 @@ function cravingCard(c, ds) {
   return `<section class="craving px" id="crave-${c}"><header class="crave-head"><img class="sp s48" src="${SPR[c]}" width="48" height="48" alt=""><div><h2 class="crave-name">${esc(CATS[c][0])}</h2><p class="crave-meta" id="cm-${c}">${cravingMeta(c)}</p></div></header><ul class="dishes">${ds.map((d) => dishRow(d, "c")).join("")}</ul></section>`;
 }
 function tokens() { return fold(ui.q.trim()).split(/\s+/).filter(Boolean); }
-const dishVisible = (d) => (ui.cat === "all" || d.cat === ui.cat) && (!ui.hideEaten || !save.ticks[d.key]);
+const dishVisible = (d) => (ui.cat === "all" || d.cat === ui.cat) && (!ui.hideEaten || !save.ticks[d.key]) && modeOk(d);
+const modeName = () => MODES.find((m) => m[0] === ui.mode)[1];
 function emptyState() {
   const q = ui.q.trim();
+  if (ui.mode !== "all" && !q && !ui.hideEaten) return `<div class="empty px"><img class="sp s96" src="${SPR.plate}" width="96" height="96" alt=""><h3>No ${esc(modeName().toLowerCase())} picks here</h3><p>${ui.cat !== "all" ? `${esc(CATS[ui.cat][0])} has nothing in ${esc(modeName())} mode.` : `Nothing matches ${esc(modeName())} mode.`}</p><button class="btn px" type="button" data-act="mode-all">Show everything</button></div>`;
   if (q) return `<div class="empty px"><img class="sp s96" src="${SPR.plate}" width="96" height="96" alt=""><h3>Nothing matches “${esc(q)}”</h3><p>Try a dish, a place or a craving, like haleem, boba or Kebapci.</p><button class="btn px" type="button" data-act="clear-search">Clear search</button></div>`;
   if (ui.hideEaten) return `<div class="empty px"><img class="sp s96" src="${SPR.plateFull}" width="96" height="96" alt=""><h3>All eaten here</h3><p>Every dish${ui.cat !== "all" ? " in " + esc(CATS[ui.cat][0]) : ""} is ticked. Show eaten dishes to see them again.</p><button class="btn px" type="button" data-act="show-eaten">Show eaten dishes</button></div>`;
   return `<div class="empty px"><img class="sp s96" src="${SPR.plate}" width="96" height="96" alt=""><h3>Nothing here yet</h3></div>`;
@@ -1538,10 +1607,30 @@ function renderList() {
   $("#list").innerHTML = shown ? html : emptyState();
 }
 function renderChips() {
-  const counts = {};
-  dishes.forEach((d) => (counts[d.cat] = (counts[d.cat] || 0) + 1));
-  $("#chips").innerHTML = `<button class="chip px" type="button" data-cat="all" aria-pressed="false"><img class="sp" src="${SPR.plateFull}" width="32" height="32" alt="">All<span class="n">${dishes.length}</span></button>` +
-    CAT_ORDER.map((c) => `<button class="chip px" type="button" data-cat="${c}" aria-pressed="false"><img class="sp" src="${SPR[c]}" width="32" height="32" alt="">${esc(CATS[c][1])}<span class="n">${counts[c] || 0}</span></button>`).join("");
+  const counts = {}, inMode = dishes.filter((d) => modeOk(d));
+  inMode.forEach((d) => (counts[d.cat] = (counts[d.cat] || 0) + 1));
+  $("#chips").innerHTML = `<button class="chip px" type="button" data-cat="all" aria-pressed="false"><img class="sp" src="${SPR.plateFull}" width="32" height="32" alt="">All<span class="n">${inMode.length}</span></button>` +
+    CAT_ORDER.filter((c) => counts[c] || c === ui.cat).map((c) => `<button class="chip px" type="button" data-cat="${c}" aria-pressed="false"><img class="sp" src="${SPR[c]}" width="32" height="32" alt="">${esc(CATS[c][1])}<span class="n">${counts[c] || 0}</span></button>`).join("");
+  syncControls();
+}
+const modeIcon = (m) => m === "veg" ? `<i class="diet veg big" aria-hidden="true"></i>` : m === "nonveg" ? `<i class="diet nonveg big" aria-hidden="true"></i>` : m === "gym" ? glyphSVG("dumbbell", 20) : m === "cheat" ? `<img class="sp" src="${SPR.icecream}" width="24" height="24" alt="">` : `<img class="sp" src="${SPR.plateFull}" width="24" height="24" alt="">`;
+function renderModes() {
+  $("#modes").innerHTML = MODES.map(([k, l]) => `<button class="mode px m-${k}" type="button" data-mode="${k}" aria-pressed="${ui.mode === k}">${modeIcon(k)}<span>${l}</span></button>`).join("");
+  const n = dishes.filter((d) => modeOk(d)).length;
+  $("#mode-note").innerHTML = ui.mode === "all" ? "" : ui.mode === "gym"
+    ? `${glyphSVG("dumbbell", 14)}<span><b>${n} protein picks.</b> Lean is grilled, tandoori, steamed or raw fish. Bulk is high-protein and heavy, like haleem and marag.</span>`
+    : ui.mode === "cheat" ? `<span><b>${n} cheat-day dishes.</b> Fried, cheesy, loaded or sweet. Minnie won’t tell your trainer.</span>`
+    : `<span><b>${n} ${ui.mode === "veg" ? "veg" : "non-veg"} dishes</b>, including places that serve both.</span>`;
+  $("#mode-note").hidden = ui.mode === "all";
+}
+function setMode(m) {
+  if (ui.mode === m) return;
+  ui.mode = m; prefs.mode = m; store.set(PREF_KEY, prefs);
+  if (ui.cat !== "all" && !dishes.some((d) => d.cat === ui.cat && modeOk(d))) ui.cat = "all";
+  renderModes(); renderChips(); renderList(); keepListInView();
+  const lines = { veg: "Veg mode! Minnie’s list has plenty of green.", nonveg: "Non-veg mode. Kebabs, here we come.", gym: "Gym mode. Protein first, cheesecake later. Hmph.", cheat: "Cheat day!! I won’t tell your trainer. Nom.", all: "Everything’s back on the menu." };
+  kuroReact(lines[m]);
+  if (sheet.open && sheetMode === "couple" && cpTab === "swipe") renderCp();
 }
 function syncControls() {
   $("#seg").dataset.v = ui.view;
@@ -1733,7 +1822,7 @@ function openMedalDetail(i) {
 /* ---------- Pick for me ---------- */
 let rollTimer = 0;
 function pickCandidates() {
-  return places.map((p) => ({ p, left: p.dishes.filter((d) => !save.ticks[d.key] && (ui.cat === "all" || d.cat === ui.cat)), visited: p.dishes.some((d) => save.ticks[d.key]) })).filter((c) => c.left.length);
+  return places.map((p) => ({ p, left: p.dishes.filter((d) => !save.ticks[d.key] && modeOk(d) && (ui.cat === "all" || d.cat === ui.cat)), visited: p.dishes.some((d) => save.ticks[d.key]) })).filter((c) => c.left.length);
 }
 function openPick() {
   const cands = pickCandidates();
@@ -2259,7 +2348,7 @@ function usHTML() {
     ${couple.them && liveOn ? "" : joinBox(couple.them ? `Got a new link from ${esc(couple.them)}?` : "Your date sent you a code instead?")}
     <div id="cp-unpair-wrap" style="text-align:center"><button class="danger" type="button" data-cp="unpair-ask">Unpair and clear our swipes</button></div>`;
 }
-function nextCard(skip = 0) { const order = deckOrder(); let n = 0; for (const i of order) if (!(i in couple.mine)) { if (n === skip) return i; n++; } return null; }
+function nextCard(skip = 0) { const order = deckOrder(); let n = 0; for (const i of order) if (!(i in couple.mine) && modeOk(dishes[i])) { if (n === skip) return i; n++; } return null; }
 function cardHTML(i, under) {
   const d = dishes[i], theirs = couple.theirs && couple.theirs[i] === 1;
   return `<div class="dcard px${under ? " under" : ""}" ${under ? 'aria-hidden="true"' : `id="dcard" data-i="${i}"`}><span class="stamp yes px">Date it</span><span class="stamp no px">Skip</span>
@@ -2273,7 +2362,7 @@ function swipeHTML() {
   return `<p class="cp-lede swipe-lede">Swipe right on dishes you’d eat with <b>${esc(themName())}</b>.</p>
     <div class="stage" id="stage">${j !== null ? cardHTML(j, true) : ""}${cardHTML(i, false)}</div>
     <div class="swipe-btns"><button class="undo px" type="button" data-cp="undo" aria-label="Undo last swipe"${lastSwipe === null ? " disabled" : ""}>${glyphSVG("back", 18)}</button><button class="no px" type="button" data-cp="no" aria-label="Skip this dish">${glyphSVG("close", 22)}</button><button class="yes px" type="button" data-cp="yes" aria-label="Date it"><img src="${HEART}" alt="" width="36" height="32"></button></div>
-    <p class="swipe-count">${total} of ${dishes.length} swiped${couple.them ? "" : " · pair up in the Us tab to see matches"}</p>${syncLine()}`;
+    <p class="swipe-count">${total} of ${dishes.length} swiped${ui.mode !== "all" ? ` · showing ${esc(modeName())} dishes` : ""}${couple.them ? "" : " · pair up in the Us tab to see matches"}</p>${syncLine()}`;
 }
 function bindDeck() {
   const card = $("#dcard"); if (!card) return;
@@ -2630,6 +2719,7 @@ function wire() {
     if (act) {
       if (act.dataset.act === "clear-search") { ui.q = ""; syncControls(); renderList(); }
       if (act.dataset.act === "show-eaten") { ui.hideEaten = false; syncControls(); renderList(); }
+      if (act.dataset.act === "mode-all") setMode("all");
       return;
     }
     const tick = e.target.closest(".tick"); if (tick) { toggle(tick.closest(".dish").dataset.key); return; }
@@ -2692,7 +2782,8 @@ function start(hot) {
     if (u.cat === "all" || CATS[u.cat]) ui.cat = u.cat;
     ui.hideEaten = !!u.hideEaten;
   }
-  buildTrack(); renderChips(); wire(); syncControls(); renderSound(); renderAll(); queueHero();
+  buildTrack(); renderModes(); renderChips(); wire(); syncControls(); renderSound(); renderAll(); queueHero();
+  $("#modes").addEventListener("click", (e) => { const b = e.target.closest("[data-mode]"); if (b) setMode(b.dataset.mode); });
   if (hot && typeof hot.scrollY === "number") requestAnimationFrame(() => window.scrollTo(0, hot.scrollY));
   initCloud();
   coupleInit();
