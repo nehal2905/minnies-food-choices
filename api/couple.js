@@ -2,7 +2,7 @@
 // Data: couple id (random, unguessable), a per-phone member id, a first name, and two bitsets.
 import { neon } from "@neondatabase/serverless";
 
-const ID = /^[a-z0-9]{6,12}$/;
+const ID = /^(?:[a-z0-9]{6,12}|[a-z]{2,10}-[a-z]{2,10}-\d{3})$/;
 const MEMBER = /^[a-z0-9]{10}$/;
 const BITS = /^[A-Za-z0-9_-]{0,80}$/;
 let ready = null;

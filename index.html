@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Minnie&#39;s 290 must-eat Hyderabad dishes. Tick what you eat, earn medals, and go on Food Dates as a couple."><meta property="og:title" content="Minnie&#39;s Food Choices"><meta property="og:description" content="Swipe Minnie&#39;s list together, match on dishes, and let fate pick your next date spot."><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#cdb6ff"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Minnie's Food Choices</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="/"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Minnie&#39;s 290 must-eat Hyderabad dishes. Tick what you eat, earn medals, and go on Food Dates as a couple."><meta property="og:title" content="You&#39;re invited on a Food Date"><meta property="og:description" content="Swipe Minnie&#39;s Hyderabad list together, match on dishes, and let fate pick your date spot."><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#cdb6ff"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Minnie's Food Choices</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap">
 <style>
@@ -193,6 +193,15 @@ h1,h2,h3{text-wrap:balance}
 .field{--c:3px;width:100%;min-height:48px;padding:0 12px;border:0;background:var(--surface-2);color:var(--ink);font:500 17px/1 var(--f-text);box-shadow:inset 0 0 0 2px var(--box-edge)}
 .field:focus{outline:none;box-shadow:inset 0 0 0 2px var(--focus)}
 textarea.field{min-height:72px;padding:10px 12px;font:500 16px/1.4 var(--f-text);resize:vertical}
+.ticket{--c:6px;position:relative;display:grid;justify-items:center;gap:6px;padding:16px 14px 14px;text-align:center;color:#fff;
+  background:linear-gradient(150deg,#2d2340,#5b2d7a 60%,#b0186a);box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:14px;height:14px;margin-top:-7px;background:var(--surface)}
+.ticket::before{left:-7px}.ticket::after{right:-7px}
+.pairbox .ticket-k{font:700 11px/1.2 var(--f-text);letter-spacing:.12em;text-transform:uppercase;color:#ffb8dc}
+.pairbox .ticket-code{font:700 clamp(24px,7.4vw,32px)/1.1 var(--f-pixel);letter-spacing:.02em;color:#fff;text-shadow:2px 2px 0 #1a1222}
+.pairbox .ticket-link{width:100%;padding-top:9px;border-top:2px dashed rgba(255,255,255,.3);font:600 13px/1.35 var(--f-text);color:#f3eaff;word-break:break-all;user-select:all}
+.field-msg{min-height:0;color:var(--tomato);font:600 13px/1.35 var(--f-text)}
+.field-msg:empty{display:none}
 .linkbox{--c:3px;padding:10px 12px;background:var(--surface-2);font:500 13px/1.4 var(--f-text);color:var(--ink-2);word-break:break-all;user-select:all}
 .row-btns{display:flex;flex-wrap:wrap;gap:8px}
 .row-btns .btn{flex:1 1 150px}
@@ -2126,6 +2135,7 @@ function runIntro(done) {
 
 /* ---------- Food Dates: couple mode across two phones ---------- */
 const COUPLE_KEY = "hfq-couple-v1";
+const COUPLE_ID = /^(?:[a-z0-9]{6,12}|[a-z]{2,10}-[a-z]{2,10}-\d{3})$/;
 const SITE = location.hostname.endsWith("vercel.app") ? location.origin + location.pathname : "https://minnies-food-choices.vercel.app/";
 dishes.forEach((d, i) => (d.idx = i));
 const HEART = gridURL(outline(new Pen(9, 8).rows([".rr...rr.", "rwrr.rrrr", "rrrrrrrrr", "rrrrrrrrr", ".rrrrrrr.", "..rrrrr..", "...rrr...", "....r...."]).g.map((row) => row.map((v) => (v === "r" ? "#ff5ca8" : v === "w" ? "#ffd0e8" : v)))));
@@ -2133,7 +2143,7 @@ const cleanName = (s) => String(s || "").replace(/[^\p{L}\p{N} '’-]/gu, "").re
 function loadCouple() {
   const c = store.get(COUPLE_KEY) || {};
   const map = (m) => { const o = {}; if (m && typeof m === "object") for (const k in m) if (+k >= 0 && +k < dishes.length && (m[k] === 0 || m[k] === 1)) o[k] = m[k]; return o; };
-  return { id: /^[a-z0-9]{6,12}$/.test(c.id || "") ? c.id : "", me: cleanName(c.me), them: cleanName(c.them), mine: map(c.mine), theirs: c.theirs ? map(c.theirs) : null, theirAt: +c.theirAt || 0, seen: Array.isArray(c.seen) ? c.seen.filter((n) => Number.isInteger(n)) : [], spin: c.spin && typeof c.spin === "object" ? c.spin : {} };
+  return { id: COUPLE_ID.test(c.id || "") ? c.id : "", me: cleanName(c.me), them: cleanName(c.them), mine: map(c.mine), theirs: c.theirs ? map(c.theirs) : null, theirAt: +c.theirAt || 0, seen: Array.isArray(c.seen) ? c.seen.filter((n) => Number.isInteger(n)) : [], spin: c.spin && typeof c.spin === "object" ? c.spin : {} };
 }
 let couple = loadCouple(), cpTab = "swipe", cpPending = null, lastSwipe = null;
 const saveCouple = () => store.set(COUPLE_KEY, couple);
@@ -2141,13 +2151,29 @@ function b64u(bytes) { let s = ""; bytes.forEach((b) => (s += String.fromCharCod
 function unb64u(str) { const s = atob(str.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((str.length + 3) % 4)); return Uint8Array.from(s, (c) => c.charCodeAt(0)); }
 function bitsOf(map, want) { const b = new Uint8Array(Math.ceil(dishes.length / 8)); for (const k in map) if (want === undefined || map[k] === want) b[k >> 3] |= 1 << (k & 7); return b64u(b); }
 const myCode = () => ["d1", dishes.length, couple.id, encodeURIComponent(couple.me || "Me"), bitsOf(couple.mine), bitsOf(couple.mine, 1)].join(".");
-const myLink = () => SITE + "#date=" + myCode();
+const SITE_ROOT = /(^|\.)vercel\.app$/.test(location.hostname) ? location.origin + "/" : "https://minnies-food-choices.vercel.app/";
+const shortLink = () => SITE_ROOT + "date/" + couple.id;
+const myLink = () => (API && LIVE.ok !== false && couple.id.includes("-") ? shortLink() : SITE + "#date=" + myCode());
+const prettyCode = (id) => id.includes("-") ? id.split("-").join(" · ") : id;
+const CODE_WORDS = "boba momo haleem kebab biryani kunafa mochi taco sushi ramen dosa idly gelato churro pizza burger fries nachos mandi pulao paya marag kheema tikka shawarma kofte matcha latte sundae cookie brownie pancake macaron fondue mango cherry honey caramel toffee cocoa pakoda lollipop chaap paneer falooda samosa jalebi kulfi halwa laddu korma naan roti chai cutlet waffle bao kimbap mandu satay tempura nihari medovik".split(" ");
+function newCoupleId() {
+  const r = crypto.getRandomValues(new Uint32Array(3)), n = CODE_WORDS.length;
+  const a = r[0] % n; let b = r[1] % n; if (b === a) b = (b + 1) % n;
+  return `${CODE_WORDS[a]}-${CODE_WORDS[b]}-${100 + (r[2] % 900)}`;
+}
+function codeFrom(raw) {
+  const s = String(raw || "").trim().toLowerCase();
+  const inLink = s.match(/date\/([a-z]{2,10}-[a-z]{2,10}-\d{3})/);
+  if (inLink) return inLink[1];
+  const typed = s.match(/^([a-z]{2,10})[\s·._–-]+([a-z]{2,10})[\s·._–-]+(\d{3})$/);
+  return typed ? `${typed[1]}-${typed[2]}-${typed[3]}` : "";
+}
 function parseCode(raw) {
   try {
-    const m = String(raw || "").match(/d1\.\d+\.[a-z0-9]+\.[^.\s#&]*\.[A-Za-z0-9_-]*\.[A-Za-z0-9_-]*/);
+    const m = String(raw || "").match(/d1\.\d+\.[a-z0-9-]+\.[^.\s#&]*\.[A-Za-z0-9_-]*\.[A-Za-z0-9_-]*/);
     if (!m) return null;
     const p = m[0].split(".");
-    if (+p[1] !== dishes.length || !/^[a-z0-9]{6,12}$/.test(p[2])) return null;
+    if (+p[1] !== dishes.length || !COUPLE_ID.test(p[2])) return null;
     const sw = unb64u(p[4]), lk = unb64u(p[5]), map = {};
     for (let i = 0; i < dishes.length; i++) if (sw[i >> 3] & (1 << (i & 7))) map[i] = lk[i >> 3] & (1 << (i & 7)) ? 1 : 0;
     return { id: p[2], name: cleanName(decodeURIComponent(p[3])) || "Your date", map };
@@ -2208,22 +2234,29 @@ function usHTML() {
     return `<div class="invite px"><img src="${KURO.frames.happy}" alt="" width="56" height="61"><span><b>${esc(cpPending.name)}</b> invited you on Food Dates! Add your name to pair up, then swipe on Minnie’s dishes.</span></div>
       <div class="pairbox px"><label for="cp-name">Your name</label><input class="field px" id="cp-name" maxlength="20" autocomplete="given-name" placeholder="Your name" value="${esc(couple.me)}"><button class="btn px" type="button" data-cp="accept">Pair with ${esc(cpPending.name)}</button></div>`;
   }
+  const liveOn = !!API && LIVE.ok !== false;
+  const joinBox = (title) => liveOn
+    ? `<div class="pairbox px"><h3>${title}</h3><label for="cp-paste">Type their date code, or paste their link</label><input class="field px" id="cp-paste" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="boba-biryani-482"><p class="field-msg" id="cp-msg" role="alert"></p><button class="btn ghost px" type="button" data-cp="join">Join our date</button></div>`
+    : `<div class="pairbox px"><h3>${title}</h3><label for="cp-paste">Paste the link they sent</label><textarea class="field px" id="cp-paste" placeholder="https://minnies-food-choices.vercel.app/#date=…"></textarea><p class="field-msg" id="cp-msg" role="alert"></p><button class="btn ghost px" type="button" data-cp="paste">Pair up</button></div>`;
   if (!couple.id) {
-    return `<p class="cp-lede">Two phones, one list. You each swipe on Minnie’s dishes, swap a link, and every dish you <b>both</b> want becomes a match.</p>
-      <div class="pairbox px"><h3>Make us a couple</h3><label for="cp-name">Your name</label><input class="field px" id="cp-name" maxlength="20" autocomplete="given-name" placeholder="Your name" value="${esc(couple.me)}"><button class="btn px" type="button" data-cp="create">Create our couple link</button></div>
-      <div class="pairbox px"><h3>Got a link from your date?</h3><label for="cp-paste">Paste it here</label><textarea class="field px" id="cp-paste" placeholder="https://minnies-food-choices.vercel.app/#date=…"></textarea><button class="btn ghost px" type="button" data-cp="paste">Pair up</button></div>`;
+    return `<p class="cp-lede">Two phones, one list. You each swipe on Minnie’s dishes, and every dish you <b>both</b> want becomes a match.</p>
+      <div class="pairbox px"><h3>Start a food date</h3><label for="cp-name">Your name</label><input class="field px" id="cp-name" maxlength="20" autocomplete="given-name" placeholder="Your name" value="${esc(couple.me)}"><button class="btn px" type="button" data-cp="create">Get our date code</button></div>
+      ${joinBox("Your date already sent a code?")}`;
   }
   const c = compat(), m = matches().length;
   const head = couple.them
     ? `<div class="couple-names"><span>${esc(couple.me || "You")}</span><img src="${HEART}" alt="and" width="30" height="27"><span>${esc(couple.them)}</span></div>
        <p class="small-note">${m} ${m === 1 ? "match" : "matches"}${c && c.pct !== null ? ` · ${c.pct}% food compatible` : ""} · you swiped ${c.mineN}, ${esc(couple.them)} swiped ${c.theirN}</p>${syncLine()}`
-    : `<p class="cp-lede">Your couple link is ready. Send it to your date once. When they open it on their phone and add their name, you are paired${API ? " and everything syncs live" : ""}.</p>${syncLine()}`;
-  const liveOn = API && LIVE.ok !== false;
+    : `<p class="cp-lede">Send your date this ticket. When they open the link, or type the code in Food Dates, you’re paired${liveOn ? " and everything syncs live" : ""}.</p>${syncLine()}`;
+  const short = liveOn && couple.id.includes("-");
+  const ticket = short
+    ? `<div class="ticket px"><p class="ticket-k">Food Date ticket · ${esc(couple.me || "You")}${couple.them ? ` & ${esc(couple.them)}` : ""}</p><p class="ticket-code">${esc(prettyCode(couple.id))}</p><p class="ticket-link" id="cp-link">${esc(shortLink().replace(/^https:\/\//, ""))}</p></div>`
+    : `<div class="linkbox px" id="cp-link">${esc(myLink())}</div>`;
   return `${head}
-    <div class="pairbox px"><h3>${couple.them ? (liveOn ? "Invite link" : "Send your latest picks") : "Send this to your date"}</h3><p>${couple.them ? (liveOn ? `You’re synced live, so there’s nothing to send. Keep this link in case ${esc(couple.them)} switches phones.` : `Swiped more? Send ${esc(couple.them)} a fresh link so their phone sees your new picks.`) : (liveOn ? "Once they open it, your swipes and matches sync between both phones by themselves." : "It carries your name and your swipes.")}</p>
-      <div class="linkbox px" id="cp-link">${esc(myLink())}</div>
-      <div class="row-btns"><button class="btn px" type="button" data-cp="share">Send to ${esc(themName())}</button><button class="btn ghost px" type="button" data-cp="copy">Copy link</button></div></div>
-    <div class="pairbox px"><h3>${couple.them ? `Got a new link from ${esc(couple.them)}?` : "Got a link from your date?"}</h3><label for="cp-paste">Paste it here</label><textarea class="field px" id="cp-paste" placeholder="https://minnies-food-choices.vercel.app/#date=…"></textarea><button class="btn ghost px" type="button" data-cp="paste">${couple.them ? "Update matches" : "Pair up"}</button></div>
+    <div class="pairbox px"><h3>${couple.them ? "Your date code" : "Send this to your date"}</h3><p>${couple.them ? (liveOn ? `You’re synced live. Keep this code in case ${esc(couple.them)} switches phones.` : `Swiped more? Send ${esc(couple.them)} a fresh link so their phone sees your new picks.`) : (liveOn ? "One link is all it takes. After that, swipes and matches sync by themselves." : "It carries your name and your swipes.")}</p>
+      ${ticket}
+      <div class="row-btns"><button class="btn px" type="button" data-cp="share">Send to ${esc(themName())}</button><button class="btn ghost px" type="button" data-cp="copy">${short ? "Copy link" : "Copy link"}</button></div></div>
+    ${couple.them && liveOn ? "" : joinBox(couple.them ? `Got a new link from ${esc(couple.them)}?` : "Your date sent you a code instead?")}
     <div id="cp-unpair-wrap" style="text-align:center"><button class="danger" type="button" data-cp="unpair-ask">Unpair and clear our swipes</button></div>`;
 }
 function nextCard(skip = 0) { const order = deckOrder(); let n = 0; for (const i of order) if (!(i in couple.mine)) { if (n === skip) return i; n++; } return null; }
@@ -2352,7 +2385,12 @@ function cpAction(act, btn) {
     const name = cleanName($("#cp-name").value);
     if (!name) { $("#cp-name").focus(); $("#cp-name").placeholder = "Add your name first"; return; }
     couple.me = name;
-    if (act === "create") { couple.id = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => "abcdefghijklmnopqrstuvwxyz0123456789"[b % 36]).join(""); saveCouple(); renderDatesCard(); cpTab = "us"; renderCp(); livePush(); kuroReact("A couple link? Ooh. Send it, send it!"); return; }
+    if (act === "create") { couple.id = API && LIVE.ok !== false ? newCoupleId() : Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => "abcdefghijklmnopqrstuvwxyz0123456789"[b % 36]).join(""); saveCouple(); renderDatesCard(); cpTab = "us"; renderCp(); livePush(); kuroReact("A couple link? Ooh. Send it, send it!"); return; }
+    if (couple.id && couple.id !== cpPending.id) {
+      if (API) fetch(`${API}?id=${encodeURIComponent(couple.id)}&member=${MEMBER}`, { method: "DELETE" }).catch(() => {});
+      couple.them = ""; couple.theirs = null; couple.seen = [];
+    }
+    couple.id = cpPending.id;
     const fresh = applyTheirs(cpPending); cpPending = null;
     livePush(); setTimeout(livePull, 500);
     cpTab = "swipe"; renderCp();
@@ -2360,9 +2398,16 @@ function cpAction(act, btn) {
     if (fresh.length) setTimeout(() => matchPop(fresh), 300);
     return;
   }
+  if (act === "join") {
+    const raw = $("#cp-paste").value, code = codeFrom(raw);
+    if (code) { joinByCode(code, btn); return; }
+    if (parseCode(raw)) { cpAction("paste", btn); return; }
+    $("#cp-msg").textContent = "That doesn’t look like a date code. It’s two foods and a number, like boba-biryani-482.";
+    return;
+  }
   if (act === "paste") {
     const p = parseCode($("#cp-paste").value);
-    if (!p) { $("#cp-paste").value = ""; $("#cp-paste").placeholder = "That link didn’t work. Paste the whole link your date sent."; return; }
+    if (!p) { $("#cp-msg").textContent = "That link didn’t work. Paste the whole link your date sent."; return; }
     if (!couple.me) { cpPending = p; renderCp(); return; }
     const fresh = applyTheirs(p);
     livePush();
@@ -2371,7 +2416,10 @@ function cpAction(act, btn) {
     return;
   }
   if (act === "share") {
-    const url = myLink(), text = `${couple.me || "Someone"} wants to go on food dates with you! Swipe on Minnie’s list and let’s see what we match on.`;
+    const url = myLink(), short = url.includes("/date/");
+    const text = short
+      ? `${couple.me || "Someone"} wants to go on a food date with you. Tap to join, or type ${prettyCode(couple.id).replace(/ · /g, "-")} in Food Dates.`
+      : `${couple.me || "Someone"} wants to go on food dates with you! Swipe on Minnie’s list and let’s see what we match on.`;
     if (navigator.share) navigator.share({ title: "Food Dates", text, url }).catch(() => copyText(url, btn));
     else copyText(url, btn);
     return;
@@ -2415,12 +2463,38 @@ function coupleInit() {
     const t = e.target.closest("[data-cp-tab]"); if (t) { cpTab = t.dataset.cpTab; renderCp(); return; }
     const a = e.target.closest("[data-cp]"); if (a && !a.disabled) cpAction(a.dataset.cp, a);
   });
+  $("#sheet-body").addEventListener("keydown", (e) => {
+    if (sheetMode !== "couple" || e.key !== "Enter") return;
+    if (e.target.id === "cp-paste" && e.target.tagName === "INPUT") { e.preventDefault(); cpAction("join", $('[data-cp="join"]')); }
+    else if (e.target.id === "cp-name") { e.preventDefault(); const b = $('[data-cp="accept"]') || $('[data-cp="create"]'); if (b) cpAction(b.dataset.cp, b); }
+  });
   document.addEventListener("keydown", (e) => {
     if (sheetMode !== "couple" || cpTab !== "swipe" || !sheet.open || /input|textarea/i.test(e.target.tagName)) return;
     if (e.key === "ArrowRight") { e.preventDefault(); fling(1); } else if (e.key === "ArrowLeft") { e.preventDefault(); fling(0); }
   });
 }
+async function joinByCode(code, btn) {
+  const msg = $("#cp-msg");
+  if (couple.id === code && couple.them) { cpTab = "matches"; renderCp(); return; }
+  if (btn) { btn.disabled = true; btn.textContent = "Finding your date…"; }
+  let rows = null;
+  try { const r = await fetch(`${API}?id=${encodeURIComponent(code)}`, { cache: "no-store" }); if (r.ok) rows = (await r.json()).members || []; } catch {}
+  if (btn) { btn.disabled = false; btn.textContent = "Join our date"; }
+  const say = (t) => { if ($("#cp-msg")) $("#cp-msg").textContent = t; else if (msg) msg.textContent = t; };
+  if (rows === null) { say("Couldn’t reach Food Dates. Check your connection and try again."); return; }
+  const other = rows.find((m) => m.member !== MEMBER);
+  if (!other) { say("No date found with that code. Check the spelling with your date."); return; }
+  cpPending = { id: code, name: cleanName(other.name) || "Your date", map: +other.n === dishes.length ? decodeMaps(other.swiped, other.liked) : {} };
+  if (!sheet.open || sheetMode !== "couple") openCouple("us"); else { cpTab = "us"; renderCp(); }
+}
 function handleIncoming() {
+  const pm = location.pathname.match(/^\/date\/([a-z]{2,10}-[a-z]{2,10}-\d{3})\/?$/);
+  if (pm) {
+    try { history.replaceState(null, "", "/"); } catch {}
+    if (couple.id === pm[1] && couple.them) { openCouple("matches"); return; }
+    openCouple("us"); joinByCode(pm[1]);
+    return;
+  }
   const h = location.hash; if (!h.startsWith("#date=")) return;
   try { history.replaceState(null, "", location.pathname + location.search); } catch {}
   const p = parseCode(h.slice(6));
