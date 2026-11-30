@@ -265,9 +265,11 @@ textarea.field{min-height:72px;padding:10px 12px;font:500 16px/1.4 var(--f-text)
 .px-btn[aria-expanded="true"]{background:var(--saffron);color:#1a1222}
 @media (max-width:370px){body .kuro-btn{right:calc(max(12px,env(safe-area-inset-right,0px)) + 48px)}body .theme-btn{right:calc(max(12px,env(safe-area-inset-right,0px)) + 96px)}body .px-btn{right:calc(max(12px,env(safe-area-inset-right,0px)) + 144px)}}
 .pxpop{--c:5px;position:absolute;z-index:45;width:min(320px,calc(100vw - 24px));padding:14px 16px 14px;background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink),inset 0 -7px 0 var(--lip)}
-.pxpop-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.pxpop-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.pxpop-done{--c:3px;min-height:36px;padding:0 14px;background:var(--ink);color:var(--surface);font:750 14px/1 var(--f-sys)}
+@media (max-width:760px){.pxpop{position:fixed;left:12px;right:12px;width:auto;bottom:calc(var(--tabbar) + env(safe-area-inset-bottom,0px) + 10px)}}
 .pxpop-head b{font:800 12px/1 var(--f-sys);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
-.pxpop-head span{font:var(--px-w) 24px/24px var(--f-pixel);font-size-adjust:var(--fsa);color:var(--saffron-ink)}
+.pxpop-head span{margin-left:auto;font:var(--px-w) 24px/24px var(--f-pixel);font-size-adjust:var(--fsa);color:var(--saffron-ink)}
 .px-range{--fill:66.7%;-webkit-appearance:none;appearance:none;display:block;width:100%;height:36px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y}
 .px-range:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .px-range::-webkit-slider-runnable-track{height:12px;background:linear-gradient(90deg,var(--saffron) 0 var(--fill),var(--surface-3) var(--fill));box-shadow:inset 0 0 0 2px var(--ink)}
@@ -587,7 +589,7 @@ dialog{border:0;padding:0;color:var(--ink);background:transparent;max-width:100%
   <i class="twinkle night-only" style="--x:88%;--y:30%;--d:2.1s" aria-hidden="true"></i>
   <i class="twinkle night-only" style="--x:55%;--y:38%;--d:3.1s" aria-hidden="true"></i>
   <div class="hero-inner wrap">
-    <p class="hero-tag px"><span id="tag-ico"></span><span class="tag-long">Curated&nbsp;</span>by Minnie</p>
+    <p class="hero-tag px"><span id="tag-ico"></span><span class="tag-long">Curated</span>by Minnie</p>
     <h1 class="hero-title"><span class="pink">Minnie’s</span><br>Food Choices</h1>
     <p class="hero-cap px" id="hero-cap">149 places · 290 dishes · every one Minnie-approved</p>
   </div>
@@ -597,7 +599,7 @@ dialog{border:0;padding:0;color:var(--ink);background:transparent;max-width:100%
   <button class="px-btn px" id="px-toggle" type="button" aria-label="Pixel level" aria-expanded="false" aria-controls="pxpop" title="Pixel level"></button>
 </header>
 <div class="pxpop px" id="pxpop" role="dialog" aria-label="Pixel level" hidden>
-  <div class="pxpop-head"><b>How pixel?</b><span id="px-name">Pixel</span></div>
+  <div class="pxpop-head"><b>How pixel?</b><span id="px-name">Pixel</span><button class="pxpop-done px" id="px-done" type="button">Done</button></div>
   <input class="px-range" id="px-range" type="range" min="0" max="3" step="1" value="2" aria-label="Pixel level, from smooth to max">
   <div class="px-stops" id="px-stops"><button type="button" data-px="0">Smooth</button><button type="button" data-px="1">Soft</button><button type="button" data-px="2">Pixel</button><button type="button" data-px="3">Max</button></div>
   <p class="px-hint" id="px-hint"></p>
@@ -2783,11 +2785,19 @@ function pxOpen(open) {
   if (pop.hidden === !open) return;
   pop.hidden = !open; b.setAttribute("aria-expanded", String(open));
   if (!open) return;
-  const r = b.getBoundingClientRect();
-  pop.style.top = Math.round(r.bottom + window.scrollY + 8) + "px";
-  const cw = document.documentElement.clientWidth, w = pop.offsetWidth;
-  pop.style.left = Math.round(Math.min(Math.max(12, r.right - w), cw - w - 12)) + "px";
+  pxPlace();
   $("#px-range").focus({ preventScroll: true });
+}
+// Phones: docked above the tab bar (CSS) so the title stays in view and the page can scroll underneath.
+// Wider screens: dropped under the button, where it sits beside the title.
+const pxDocked = () => matchMedia("(max-width:760px)").matches;
+function pxPlace() {
+  const pop = $("#pxpop");
+  if (pop.hidden) return;
+  if (pxDocked()) { pop.style.top = pop.style.left = ""; return; }
+  const r = $("#px-toggle").getBoundingClientRect(), cw = document.documentElement.clientWidth, w = pop.offsetWidth;
+  pop.style.top = Math.round(r.bottom + window.scrollY + 8) + "px";
+  pop.style.left = Math.round(Math.min(Math.max(12, r.right - w), cw - w - 12)) + "px";
 }
 function wirePx() {
   $("#px-toggle").innerHTML = glyphSVG("pixels", 22);
@@ -2797,9 +2807,11 @@ function wirePx() {
   r.addEventListener("input", () => applyPx(+r.value));
   r.addEventListener("change", () => savePx(+r.value));
   $("#px-stops").addEventListener("click", (e) => { const b = e.target.closest("[data-px]"); if (!b) return; applyPx(+b.dataset.px); savePx(+b.dataset.px); });
-  document.addEventListener("pointerdown", (e) => { if (!$("#pxpop").hidden && !e.target.closest("#pxpop, #px-toggle")) pxOpen(false); });
+  $("#px-done").addEventListener("click", () => pxOpen(false));
+  // Docked on phones it stays open while you scroll; elsewhere a tap outside closes it.
+  document.addEventListener("pointerdown", (e) => { if (!$("#pxpop").hidden && !pxDocked() && !e.target.closest("#pxpop, #px-toggle")) pxOpen(false); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#pxpop").hidden) { pxOpen(false); $("#px-toggle").focus(); } });
-  window.addEventListener("resize", () => pxOpen(false));
+  window.addEventListener("resize", pxPlace);
 }
 function renderTheme() {
   const b = $("#theme-toggle"), dark = isDark();
